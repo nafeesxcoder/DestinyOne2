@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Modal, Platform, Pressable, ScrollView, Share, Text, useWindowDimensions, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { LinearGradient } from "expo-linear-gradient";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { Button } from "../../components";
 import { MiniPremiumIcon, PremiumIcon } from "../../components/premium/PremiumIcon";
 import { styles, referralStyles, chatStyles } from "../../theme/appStyles";

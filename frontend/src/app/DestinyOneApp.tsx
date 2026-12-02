@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState, type ReactNode } from "react";
+﻿import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { captureInviteFromUrl } from "../features/onboarding/inviteTracking";
 import {
   Image,
@@ -253,9 +253,6 @@ import {
   IcebreakerScreen,
   MutualMatchScreen,
 } from "../features/discovery/screens/MatchJourneyScreens";
-import { ExecutiveCircleScreen } from "../features/executive/ExecutiveCircleScreen";
-import { AdminModerationPanelScreen } from "../features/admin/AdminModerationPanelScreen";
-import { DatePlannerScreen } from "../features/dates/DatePlannerScreen";
 import {
   ChatScreen,
   physicalGifts,
@@ -266,7 +263,6 @@ import {
   type RoseAvailability,
   type RosePopupPayload,
 } from "../features/chat/ChatFeature";
-import { GiftMarketplace } from "../features/gifts/GiftMarketplaceScreen";
 import {
   EventsHub,
   buildMarketplaceSnapshot,
@@ -278,7 +274,6 @@ import {
   placeKinds,
   type PlaceItem,
 } from "../features/marketplace/EventsHubScreen";
-import { Pricing } from "../features/pricing/PricingScreen";
 import {
   AppNoticeSheet,
   type AppNotice,
@@ -289,6 +284,13 @@ import { useScreenEntrance } from "./motion/useScreenEntrance";
 /* =========================================================
    PREMIUM BACKGROUND (MATCHES SPLASH SCREEN EXACTLY)
    ========================================================= */
+
+// Heavy screens load only when they are opened, so the first screen loads faster.
+const ExecutiveCircleScreen = lazy(() => import("../features/executive/ExecutiveCircleScreen").then((m) => ({ default: m.ExecutiveCircleScreen })));
+const AdminModerationPanelScreen = lazy(() => import("../features/admin/AdminModerationPanelScreen").then((m) => ({ default: m.AdminModerationPanelScreen })));
+const DatePlannerScreen = lazy(() => import("../features/dates/DatePlannerScreen").then((m) => ({ default: m.DatePlannerScreen })));
+const GiftMarketplace = lazy(() => import("../features/gifts/GiftMarketplaceScreen").then((m) => ({ default: m.GiftMarketplace })));
+const Pricing = lazy(() => import("../features/pricing/PricingScreen").then((m) => ({ default: m.Pricing })));
 
 function PremiumBackground({ children }: { children: ReactNode }) {
   return (
@@ -3729,6 +3731,7 @@ function DestinyOneApp() {
       <StatusBar style="dark" />
       {/* 🚀 Static background.png removed, entire app wrapped in Premium Gradient */}
       <PremiumBackground>
+      <Suspense fallback={null}>
         {screen === "splash" && <SplashScreen />}
         {screen === "welcome" && (
           <WelcomeScreen
@@ -4865,6 +4868,7 @@ function DestinyOneApp() {
           }}
         />
         <CallHost accessToken={accessToken} />
+      </Suspense>
       </PremiumBackground>
     </SafeAreaProvider>
   );

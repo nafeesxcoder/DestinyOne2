@@ -1,6 +1,6 @@
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from '@expo/vector-icons/Ionicons';
 
 /** Width from which chats show side by side (list left, chat right). */
 export const CHAT_SPLIT_MIN_WIDTH = 900;
