@@ -1952,8 +1952,10 @@ function DestinyOneApp() {
       active = false;
     };
   }, [screen, accessToken]);
-  if (!poppins || !satisfy)
-    return <View style={{ flex: 1, backgroundColor: colors.black }} />;
+  // Fonts load in the background. Screens render at once with the system font
+  // until they arrive, instead of a blank page while ~500 KB of fonts download.
+  void poppins;
+  void satisfy;
   const chooseExperienceMode = (mode: ExperienceMode) => {
     if (
       mode === "seeking" &&
