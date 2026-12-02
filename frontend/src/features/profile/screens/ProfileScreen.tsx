@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Image,
   Modal,
@@ -24,6 +24,8 @@ import {
   type PremiumIconTone,
 } from "../../../components/premium/PremiumIcon";
 import { SheetHeader } from "../../../components/sheets/SheetHeader";
+import { PhotoStoryViewer } from "../../../components/media/PhotoStoryViewer";
+import { installNoSaveGuard, noSaveDataProps, noSaveStyle } from "../../../components/media/noSave";
 import type { Screen } from "../../../app/navigation/types";
 import type {
   CoupleModeState,
@@ -52,6 +54,7 @@ export function ProfileScreen({
   verified,
   profilePhoto,
   photoCount = 0,
+  photos = [],
   hasVoiceIntro,
   lastSeenVisible,
   analyticsConsent,
@@ -77,6 +80,7 @@ export function ProfileScreen({
   verified: boolean;
   profilePhoto?: string;
   photoCount?: number;
+  photos?: string[];
   hasVoiceIntro: boolean;
   lastSeenVisible: boolean;
   analyticsConsent: boolean;
@@ -105,6 +109,11 @@ export function ProfileScreen({
   const displayProfession =
     profile.profession.trim() ||
     (preview ? "Professional" : "Profession not added");
+  // Holding the profile photo opens all photos full screen; the browser image menu is blocked.
+  const [photoStart, setPhotoStart] = useState<number | null>(null);
+  useEffect(() => {
+    installNoSaveGuard();
+  }, []);
   const profileStrength =
     (verified ? 34 : 16) +
     (profilePhoto ? 20 : 0) +
@@ -307,12 +316,24 @@ export function ProfileScreen({
               <View style={profilePremiumStyles.avatarHalo}>
                 <View style={profilePremiumStyles.avatarRing}>
                   {profilePhoto ? (
-                    <Image
-                      accessible
-                      accessibilityLabel={`${displayName} profile photo`}
-                      source={{ uri: profilePhoto }}
+                    <Pressable
+                      accessibilityRole="button"
+                      accessibilityLabel={`${displayName} profile photo. Hold to view all photos.`}
+                      delayLongPress={350}
+                      onLongPress={() => setPhotoStart(0)}
                       style={profilePremiumStyles.avatarPhoto}
-                    />
+                    >
+                      <View
+                        {...(noSaveDataProps as any)}
+                        pointerEvents="none"
+                        style={[profilePremiumStyles.avatarPhoto, noSaveStyle as any]}
+                      >
+                        <Image
+                          source={{ uri: profilePhoto }}
+                          style={profilePremiumStyles.avatarPhoto}
+                        />
+                      </View>
+                    </Pressable>
                   ) : (
                     <Text style={profilePremiumStyles.avatarInitial}>
                       {displayName[0]?.toUpperCase() ?? "D"}
@@ -327,6 +348,12 @@ export function ProfileScreen({
                     iconSize={14}
                   />
                 </View>
+                <PhotoStoryViewer
+                  photos={photos.filter(Boolean)}
+                  startIndex={photoStart ?? 0}
+                  visible={photoStart !== null}
+                  onClose={() => setPhotoStart(null)}
+                />
               </View>
               <View
                 style={[

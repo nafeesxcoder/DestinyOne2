@@ -4672,6 +4672,7 @@ function DestinyOneApp() {
             profile={profileDraft}
             verified={verified}
             profilePhoto={profilePhotos[0]}
+            photos={profilePhotos}
             photoCount={profilePhotos.length}
             hasVoiceIntro={!!voiceIntroUri}
             lastSeenVisible={lastSeenVisible}
