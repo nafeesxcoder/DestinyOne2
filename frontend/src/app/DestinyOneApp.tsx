@@ -4,7 +4,6 @@ import {
   Image,
   Platform,
   Share,
-  View,
   useWindowDimensions,
 } from "react-native";
 import * as WebBrowser from "expo-web-browser";
@@ -28,7 +27,6 @@ import {
 import { LinearGradient } from "expo-linear-gradient"; // <-- Import added for background
 
 import { Match, matches } from "../data";
-import { colors } from "../theme";
 import {
   ChatMessage,
   CoupleChatSettings,
@@ -4570,7 +4568,9 @@ function DestinyOneApp() {
                         );
                         setScreen("coupleSetup");
                       }
-                    : undefined
+                    : selected
+                      ? () => setScreen("detail")
+                      : undefined
                 }
                 navigate={navigateTo}
                 accessToken={accessToken}
