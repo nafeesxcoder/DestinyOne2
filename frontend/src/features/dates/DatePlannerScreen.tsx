@@ -4,11 +4,11 @@ import {
   Platform,
   Pressable,
   ScrollView,
+  StyleSheet,
   Text,
   View,
 } from "react-native";
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { LinearGradient } from "expo-linear-gradient";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { Button, shared } from "../../components";
@@ -91,6 +91,59 @@ const reservationStatusCopy = (
         : quote
           ? `Optional ${formatReservationMoney(quote.amountCents, quote.currency)} venue hold. No charge until you confirm.`
           : "Choose a venue first.";
+const planStyles = StyleSheet.create({
+  content: { padding: 18, paddingBottom: 24, gap: 22 },
+  intro: { fontFamily: "Poppins_600SemiBold", fontSize: 16, lineHeight: 23, color: "#2B1A1E" },
+  step: { gap: 10 },
+  stepTitle: { fontFamily: "Poppins_700Bold", fontSize: 18, color: "#2B1A1E" },
+  option: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    padding: 14,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: "#D9C7CC",
+    backgroundColor: "#FFFDFC",
+  },
+  optionOn: { borderColor: "#7C0015", borderWidth: 2, backgroundColor: "#FBEFF2" },
+  optionIcon: { fontSize: 26 },
+  optionTitle: { fontFamily: "Poppins_700Bold", fontSize: 16, color: "#2B1A1E" },
+  optionBody: { fontFamily: "Poppins_400Regular", fontSize: 14, lineHeight: 20, color: "#4A3A3E", marginTop: 2 },
+  optionMeta: { fontFamily: "Poppins_600SemiBold", fontSize: 14, color: "#7A5A12", marginTop: 4 },
+  timeGrid: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
+  time: {
+    width: "48%",
+    paddingVertical: 13,
+    paddingHorizontal: 14,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: "#D9C7CC",
+    backgroundColor: "#FFFDFC",
+    alignItems: "center",
+  },
+  timeOn: { backgroundColor: "#7C0015", borderColor: "#7C0015" },
+  timeText: { fontFamily: "Poppins_600SemiBold", fontSize: 15, color: "#2B1A1E" },
+  timeTextOn: { color: "#FFFFFF" },
+  moreButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 6,
+    paddingVertical: 12,
+  },
+  moreText: { fontFamily: "Poppins_700Bold", fontSize: 15, color: "#7C0015" },
+  more: { gap: 16 },
+  footer: {
+    padding: 16,
+    gap: 10,
+    borderTopWidth: 1,
+    borderTopColor: "#E9D9D0",
+    backgroundColor: "#FFFDFC",
+  },
+  summary: { fontFamily: "Poppins_600SemiBold", fontSize: 14, color: "#2B1A1E", textAlign: "center" },
+});
+
 export function DatePlannerScreen({
   match,
   preset,
@@ -139,7 +192,8 @@ export function DatePlannerScreen({
   const [packageId, setPackageId] = useState(packages[0]?.id ?? "");
   const [useArea, setUseArea] = useState(false);
   const [safetyCheckIn, setSafetyCheckIn] = useState(true);
-  const [sharePlan, setSharePlan] = useState(false);
+  const [sharePlan] = useState(false);
+  const [showMore, setShowMore] = useState(false);
   const [locationError, setLocationError] = useState("");
   const [reservationStatus, setReservationStatus] =
     useState<DateReservationStatus>("idle");
@@ -162,17 +216,6 @@ export function DatePlannerScreen({
             : "Frontend preview",
       }
     : null;
-  const planProgress =
-    (selectedVenue ? 34 : 0) + (time ? 33 : 0) + (safetyCheckIn ? 33 : 20);
-  const planSteps: Array<{
-    icon: keyof typeof Ionicons.glyphMap;
-    label: string;
-    done: boolean;
-  }> = [
-    { icon: "restaurant", label: "Place", done: !!selectedVenue },
-    { icon: "time", label: "Time", done: !!time },
-    { icon: "shield-checkmark", label: "Safety", done: safetyCheckIn },
-  ];
   useEffect(() => {
     if (Platform.OS !== "ios" || reservationMode !== "live") return;
     void onCheckWalletSupport()
@@ -285,298 +328,214 @@ export function DatePlannerScreen({
           </View>
         </View>
         <ScrollView
-          contentContainerStyle={dateStyles.content}
+          contentContainerStyle={planStyles.content}
           showsVerticalScrollIndicator={false}
         >
-          <View style={dateStyles.hero}>
-            <PremiumIcon name="calendar" tone="gold" size={66} iconSize={30} />
-            <Text style={[shared.h1, { textAlign: "center" }]}>
-              Turn a good chat into a real moment.
-            </Text>
-            <Text style={[shared.body, { textAlign: "center" }]}>
-              Choose a public place and a time. {match.name} can accept or
-              suggest something different.
-            </Text>
+          <Text style={planStyles.intro}>
+            Pick a place and a time. {match.name} can accept or suggest something else.
+          </Text>
+
+          <View style={planStyles.step}>
+            <Text style={planStyles.stepTitle}>1. Pick a place</Text>
+            {venues.map((venue) => {
+              const on = venueId === venue.id;
+              return (
+                <Pressable
+                  key={venue.id}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: on }}
+                  onPress={() => {
+                    setVenueId(venue.id);
+                    setReservationStatus("idle");
+                    setPaymentError("");
+                  }}
+                  style={[planStyles.option, on && planStyles.optionOn]}
+                >
+                  <Text style={planStyles.optionIcon}>{venue.icon}</Text>
+                  <View style={{ flex: 1 }}>
+                    <Text style={planStyles.optionTitle}>{venue.name}</Text>
+                    <Text style={planStyles.optionBody}>{venue.vibe}</Text>
+                    <Text style={planStyles.optionMeta}>
+                      {useArea ? "Near your area" : venue.area} · {venue.price}
+                    </Text>
+                  </View>
+                  <Ionicons
+                    name={on ? "checkmark-circle" : "ellipse-outline"}
+                    size={26}
+                    color={on ? "#7C0015" : "#5B4A4F"}
+                  />
+                </Pressable>
+              );
+            })}
           </View>
-          <View style={dateStyles.planStatusCard}>
-            <View style={shared.row}>
+
+          <View style={planStyles.step}>
+            <Text style={planStyles.stepTitle}>2. Pick a time</Text>
+            <View style={planStyles.timeGrid}>
+              {dateTimes.map((option) => {
+                const on = time === option;
+                return (
+                  <Pressable
+                    key={option}
+                    accessibilityRole="button"
+                    accessibilityState={{ selected: on }}
+                    onPress={() => setTime(option)}
+                    style={[planStyles.time, on && planStyles.timeOn]}
+                  >
+                    <Text style={[planStyles.timeText, on && planStyles.timeTextOn]}>
+                      {option}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+          </View>
+
+          <View style={planStyles.step}>
+            <Text style={planStyles.stepTitle}>3. Safety</Text>
+            <Pressable
+              accessibilityRole="switch"
+              accessibilityState={{ checked: safetyCheckIn }}
+              onPress={() => setSafetyCheckIn((value) => !value)}
+              style={planStyles.option}
+            >
+              <Ionicons name="shield-checkmark" size={26} color="#B98A2F" />
               <View style={{ flex: 1 }}>
-                <Text style={styles.kicker}>PLAN READINESS</Text>
-                <Text style={dateStyles.planStatusTitle}>
-                  {selectedVenue && time
-                    ? "Ready to suggest"
-                    : selectedVenue
-                      ? "Pick a time next"
-                      : "Choose a place first"}
+                <Text style={planStyles.optionTitle}>Check in after the date</Text>
+                <Text style={planStyles.optionBody}>
+                  We remind you to confirm you are safe.
                 </Text>
               </View>
-              <Text style={dateStyles.planStatusPercent}>
-                {Math.min(100, planProgress)}%
-              </Text>
-            </View>
-            <View style={dateStyles.planTrack}>
-              <View
-                style={[
-                  dateStyles.planFill,
-                  { width: `${Math.min(100, planProgress)}%` },
-                ]}
+              <Ionicons
+                name={safetyCheckIn ? "toggle" : "toggle-outline"}
+                size={32}
+                color={safetyCheckIn ? "#7C0015" : "#5B4A4F"}
               />
-            </View>
-            <View style={dateStyles.planStepRow}>
-              {planSteps.map((step) => (
-                <View key={step.label} style={dateStyles.planStep}>
-                  <MiniPremiumIcon
-                    name={step.icon}
-                    tone={step.done ? "gold" : "dark"}
-                    size={26}
-                    iconSize={12}
-                  />
-                  <Text
-                    style={[
-                      dateStyles.planStepText,
-                      step.done && { color: colors.ivory },
-                    ]}
-                  >
-                    {step.label}
-                  </Text>
-                </View>
-              ))}
-            </View>
+            </Pressable>
           </View>
+
           <Pressable
-            onPress={() => void enableArea()}
-            style={[dateStyles.areaButton, useArea && dateStyles.areaButtonOn]}
+            accessibilityRole="button"
+            onPress={() => setShowMore((value) => !value)}
+            style={planStyles.moreButton}
           >
-            <PremiumIcon
-              name={useArea ? "location" : "location-outline"}
-              tone={useArea ? "gold" : "rose"}
-              size={44}
-              iconSize={20}
-            />
-            <View style={{ flex: 1 }}>
-              <Text style={styles.cardTitle}>
-                {useArea ? "Using your approximate area" : "Find ideas near me"}
-              </Text>
-              <Text style={styles.helper}>
-                Foreground location only · exact location never shared
-              </Text>
-            </View>
-            <MiniPremiumIcon
-              name={useArea ? "checkmark-circle" : "chevron-forward"}
-              tone={useArea ? "gold" : "dark"}
-              size={34}
-              iconSize={16}
+            <Text style={planStyles.moreText}>
+              {showMore ? "Hide extra options" : "More options: date package, booking"}
+            </Text>
+            <Ionicons
+              name={showMore ? "chevron-up" : "chevron-down"}
+              size={18}
+              color="#7C0015"
             />
           </Pressable>
-          {!!locationError && (
-            <Text style={styles.formError}>{locationError}</Text>
-          )}
-          <View style={{ gap: 11 }}>
-            <View style={shared.row}>
-              <Text style={styles.sectionLabel}>DATE PACKAGE</Text>
-              <View style={shared.spacer} />
-              <Text style={dateStyles.sampleLabel}>
-                {selectedPackage?.tier ?? "Choose one"}
-              </Text>
-            </View>
-            <ScrollView
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              contentContainerStyle={{ gap: 9 }}
-            >
-              {packages.map((item) => (
-                <Pressable
-                  key={item.id}
-                  onPress={() => choosePackage(item)}
-                  style={[
-                    dateStyles.packageSelect,
-                    packageId === item.id && dateStyles.packageSelectOn,
-                  ]}
-                >
-                  <MiniPremiumIcon
-                    name={item.icon}
-                    tone={packageId === item.id ? "gold" : "rose"}
-                    size={30}
-                    iconSize={14}
-                  />
-                  <Text
-                    style={[
-                      dateStyles.packageSelectTitle,
-                      packageId === item.id && { color: colors.ivory },
-                    ]}
-                  >
-                    {item.title}
-                  </Text>
-                  <Text style={dateStyles.packageSelectMeta}>{item.price}</Text>
-                </Pressable>
-              ))}
-            </ScrollView>
-          </View>
-          <View style={{ gap: 11 }}>
-            <Text style={styles.sectionLabel}>WHAT FEELS RIGHT?</Text>
-            <ScrollView
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              contentContainerStyle={{ gap: 9 }}
-            >
-              {dateCategories.map((item) => (
-                <Pressable
-                  key={item.name}
-                  onPress={() => selectCategory(item.name)}
-                  style={[
-                    dateStyles.category,
-                    category === item.name && dateStyles.categoryOn,
-                  ]}
-                >
-                  <MiniPremiumIcon
-                    name={item.icon}
-                    tone={category === item.name ? "gold" : "rose"}
-                    size={30}
-                    iconSize={14}
-                  />
-                  <Text
-                    style={[
-                      dateStyles.categoryText,
-                      category === item.name && { color: colors.ivory },
-                    ]}
-                  >
-                    {item.name}
-                  </Text>
-                </Pressable>
-              ))}
-            </ScrollView>
-          </View>
-          <View style={{ gap: 10 }}>
-            <View style={shared.row}>
-              <Text style={styles.sectionLabel}>CURATED IDEAS</Text>
-              <View style={shared.spacer} />
-              <Text style={dateStyles.sampleLabel}>SAMPLE VENUES</Text>
-            </View>
-            {venues.map((venue) => (
+
+          {showMore && (
+            <View style={planStyles.more}>
               <Pressable
-                key={venue.id}
-                onPress={() => {
-                  setVenueId(venue.id);
-                  setReservationStatus("idle");
-                  setPaymentError("");
-                }}
-                style={[
-                  dateStyles.venueCard,
-                  venueId === venue.id && dateStyles.venueCardOn,
-                ]}
+                onPress={() => void enableArea()}
+                style={[dateStyles.areaButton, useArea && dateStyles.areaButtonOn]}
               >
-                <Text style={dateStyles.venueEmoji}>{venue.icon}</Text>
+                <PremiumIcon
+                  name={useArea ? "location" : "location-outline"}
+                  tone={useArea ? "gold" : "rose"}
+                  size={44}
+                  iconSize={20}
+                />
                 <View style={{ flex: 1 }}>
-                  <Text style={styles.cardTitle}>{venue.name}</Text>
-                  <Text style={dateStyles.venueVibe}>{venue.vibe}</Text>
+                  <Text style={styles.cardTitle}>
+                    {useArea ? "Using your approximate area" : "Find ideas near me"}
+                  </Text>
                   <Text style={styles.helper}>
-                    {useArea ? "Near your approximate area" : venue.area} ·{" "}
-                    {venue.price}
+                    Foreground location only · exact location never shared
                   </Text>
                 </View>
-                <MiniPremiumIcon
-                  name={
-                    venueId === venue.id
-                      ? "checkmark-circle"
-                      : "ellipse-outline"
-                  }
-                  tone={venueId === venue.id ? "gold" : "dark"}
-                  size={34}
-                  iconSize={16}
-                />
               </Pressable>
-            ))}
-          </View>
-          <View style={{ gap: 10 }}>
-            <Text style={styles.sectionLabel}>PICK A TIME</Text>
-            <View style={dateStyles.timeGrid}>
-              {dateTimes.map((option) => (
-                <Pressable
-                  key={option}
-                  onPress={() => setTime(option)}
-                  style={[
-                    dateStyles.timeChip,
-                    time === option && dateStyles.timeChipOn,
-                  ]}
-                >
-                  <Text
+              {!!locationError && <Text style={styles.formError}>{locationError}</Text>}
+
+              <Text style={planStyles.stepTitle}>Date package</Text>
+              <ScrollView
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                contentContainerStyle={{ gap: 9 }}
+              >
+                {packages.map((item) => (
+                  <Pressable
+                    key={item.id}
+                    onPress={() => choosePackage(item)}
                     style={[
-                      dateStyles.timeText,
-                      time === option && { color: colors.ivory },
+                      dateStyles.packageSelect,
+                      packageId === item.id && dateStyles.packageSelectOn,
                     ]}
                   >
-                    {option}
-                  </Text>
-                </Pressable>
-              ))}
-            </View>
-          </View>
-          <View style={dateStyles.safetyCard}>
-            <View style={shared.row}>
-              <PremiumIcon
-                name="shield-checkmark"
-                tone="gold"
-                size={44}
-                iconSize={20}
+                    <MiniPremiumIcon
+                      name={item.icon}
+                      tone={packageId === item.id ? "gold" : "rose"}
+                      size={30}
+                      iconSize={14}
+                    />
+                    <Text style={dateStyles.packageSelectTitle}>{item.title}</Text>
+                    <Text style={dateStyles.packageSelectMeta}>{item.price}</Text>
+                  </Pressable>
+                ))}
+              </ScrollView>
+
+              <Text style={planStyles.stepTitle}>Type of date</Text>
+              <ScrollView
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                contentContainerStyle={{ gap: 9 }}
+              >
+                {dateCategories.map((item) => (
+                  <Pressable
+                    key={item.name}
+                    onPress={() => selectCategory(item.name)}
+                    style={[dateStyles.category, category === item.name && dateStyles.categoryOn]}
+                  >
+                    <MiniPremiumIcon
+                      name={item.icon}
+                      tone={category === item.name ? "gold" : "rose"}
+                      size={30}
+                      iconSize={14}
+                    />
+                    <Text style={dateStyles.categoryText}>{item.name}</Text>
+                  </Pressable>
+                ))}
+              </ScrollView>
+
+              <DatePlanPreview
+                venue={selectedVenue}
+                packageTitle={selectedPackage?.title}
+                packageTier={selectedPackage?.tier}
+                time={time}
+                useArea={useArea}
+                safetyCheckIn={safetyCheckIn}
+                sharePlan={sharePlan}
               />
-              <Text style={[styles.cardTitle, { marginLeft: 8 }]}>
-                Date safety
-              </Text>
+              <ReservationCheckout
+                mode={reservationMode}
+                venue={selectedVenue}
+                quote={reservationQuote}
+                status={reservationStatus}
+                applePaySupported={applePaySupported}
+                error={paymentError}
+                onReserve={() => void reserveDate()}
+              />
             </View>
-            <DateToggle
-              title="Check in after the date"
-              body="DestinyOne reminds you to confirm you’re safe."
-              value={safetyCheckIn}
-              onPress={() => setSafetyCheckIn((value) => !value)}
-            />
-            <DateToggle
-              title="Share plan with a trusted contact"
-              body="Prepared for secure sharing when contacts backend is connected."
-              value={sharePlan}
-              onPress={() => setSharePlan((value) => !value)}
-            />
-          </View>
-          <DatePlanPreview
-            venue={selectedVenue}
-            packageTitle={selectedPackage?.title}
-            packageTier={selectedPackage?.tier}
-            time={time}
-            useArea={useArea}
-            safetyCheckIn={safetyCheckIn}
-            sharePlan={sharePlan}
-          />
-          <View style={dateStyles.sampleNotice}>
-            <MiniPremiumIcon
-              name="information-circle-outline"
-              tone="gold"
-              size={34}
-              iconSize={16}
-            />
-            <Text style={[styles.helper, { flex: 1 }]}>
-              Venue cards are MVP samples. Production connects a Places provider
-              for live cafés, opening hours, ratings and map directions.
-            </Text>
-          </View>
-          <ReservationCheckout
-            mode={reservationMode}
-            venue={selectedVenue}
-            quote={reservationQuote}
-            status={reservationStatus}
-            applePaySupported={applePaySupported}
-            error={paymentError}
-            onReserve={() => void reserveDate()}
-          />
+          )}
+        </ScrollView>
+        <View style={planStyles.footer}>
+          <Text style={planStyles.summary} numberOfLines={1}>
+            {selectedVenue && time
+              ? `${selectedVenue.name} · ${time}`
+              : "Choose a place and a time to continue"}
+          </Text>
           <Button
             disabled={!selectedVenue || !time}
-            label={
-              selectedVenue && time
-                ? `Suggest to ${match.name}`
-                : "Choose a place and time"
-            }
+            label={selectedVenue && time ? `Suggest to ${match.name}` : "Choose a place and time"}
             icon="send"
             onPress={sendPlan}
           />
-        </ScrollView>
+        </View>
       </SafeAreaView>
     </ImageBackground>
   );
@@ -823,31 +782,3 @@ function ReservationPolicyRow({
   );
 }
 
-function DateToggle({
-  title,
-  body,
-  value,
-  onPress,
-}: {
-  title: string;
-  body: string;
-  value: boolean;
-  onPress: () => void;
-}) {
-  return (
-    <Pressable onPress={onPress} style={dateStyles.toggle}>
-      <View style={{ flex: 1 }}>
-        <Text style={dateStyles.toggleTitle}>{title}</Text>
-        <Text style={styles.helper}>{body}</Text>
-      </View>
-      <View style={[discoveryStyles.switch, value && discoveryStyles.switchOn]}>
-        <View
-          style={[
-            discoveryStyles.switchThumb,
-            value && discoveryStyles.switchThumbOn,
-          ]}
-        />
-      </View>
-    </Pressable>
-  );
-}

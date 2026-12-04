@@ -4392,6 +4392,7 @@ function DestinyOneApp() {
           >
             {screen === "chat" && (
               <ChatScreen
+                wideLayout={wideChatLayout}
                 runtimePorts={{
                   realtime: { connect: async () => null },
                   gifSearch: {

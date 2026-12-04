@@ -1009,6 +1009,7 @@ export function ChatScreen({
   onUnblock,
   onUnmatch,
   onOpenPartnerProfile,
+  wideLayout = false,
   navigate,
   accessToken,
   livePartnerOnline,
@@ -1072,6 +1073,8 @@ export function ChatScreen({
   onUnmatch: () => void;
   // Couple chats: tapping the header avatar opens the partner's profile.
   onOpenPartnerProfile?: () => void;
+  /** Side-by-side desktop layout: the chat fills its pane instead of a narrow centered column. */
+  wideLayout?: boolean;
   navigate: (s: Screen) => void;
   accessToken: string;
   // Polled from the backend's real last-active timestamp (see
@@ -2515,6 +2518,7 @@ export function ChatScreen({
           style={[
             chatPremiumStyles.safeArea,
             { backgroundColor: "transparent" },
+            wideLayout && { maxWidth: "100%", borderLeftWidth: 0, borderRightWidth: 0 },
           ]}
         >
           <View
