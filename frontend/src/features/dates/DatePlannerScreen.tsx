@@ -141,6 +141,10 @@ const planStyles = StyleSheet.create({
     borderTopColor: "#E9D9D0",
     backgroundColor: "#FFFDFC",
   },
+  pkgTitle: { fontFamily: "Poppins_700Bold", fontSize: 15, lineHeight: 20, color: "#2B1A1E" },
+  pkgMeta: { fontFamily: "Poppins_700Bold", fontSize: 14, color: "#7A5A12", marginTop: 2 },
+  chipText: { fontFamily: "Poppins_700Bold", fontSize: 14, color: "#2B1A1E" },
+  previewLabel: { fontFamily: "Poppins_700Bold", fontSize: 12, letterSpacing: 0.8, color: "#7C0015" },
   summary: { fontFamily: "Poppins_600SemiBold", fontSize: 14, color: "#2B1A1E", textAlign: "center" },
 });
 
@@ -473,8 +477,8 @@ export function DatePlannerScreen({
                       size={30}
                       iconSize={14}
                     />
-                    <Text style={dateStyles.packageSelectTitle}>{item.title}</Text>
-                    <Text style={dateStyles.packageSelectMeta}>{item.price}</Text>
+                    <Text style={planStyles.pkgTitle}>{item.title}</Text>
+                    <Text style={planStyles.pkgMeta}>{item.price}</Text>
                   </Pressable>
                 ))}
               </ScrollView>
@@ -497,7 +501,7 @@ export function DatePlannerScreen({
                       size={30}
                       iconSize={14}
                     />
-                    <Text style={dateStyles.categoryText}>{item.name}</Text>
+                    <Text style={planStyles.chipText}>{item.name}</Text>
                   </Pressable>
                 ))}
               </ScrollView>
@@ -573,7 +577,7 @@ function DatePlanPreview({
         </View>
       </View>
       <View style={dateStyles.previewLine}>
-        <Text style={dateStyles.previewLabel}>Package</Text>
+        <Text style={planStyles.previewLabel}>Package</Text>
         <Text style={dateStyles.previewValue}>
           {packageTitle
             ? `${packageTitle}${packageTier ? ` · ${packageTier}` : ""}`
@@ -581,19 +585,19 @@ function DatePlanPreview({
         </Text>
       </View>
       <View style={dateStyles.previewLine}>
-        <Text style={dateStyles.previewLabel}>Place</Text>
+        <Text style={planStyles.previewLabel}>Place</Text>
         <Text style={dateStyles.previewValue}>
           {venue?.name ?? "Choose a curated idea"}
         </Text>
       </View>
       <View style={dateStyles.previewLine}>
-        <Text style={dateStyles.previewLabel}>Area</Text>
+        <Text style={planStyles.previewLabel}>Area</Text>
         <Text style={dateStyles.previewValue}>
           {venue ? (useArea ? "Near your approximate area" : venue.area) : "—"}
         </Text>
       </View>
       <View style={dateStyles.previewLine}>
-        <Text style={dateStyles.previewLabel}>Time</Text>
+        <Text style={planStyles.previewLabel}>Time</Text>
         <Text style={dateStyles.previewValue}>{time || "Pick a time"}</Text>
       </View>
       <View style={dateStyles.previewFlags}>
