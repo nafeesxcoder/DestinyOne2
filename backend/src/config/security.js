@@ -30,8 +30,11 @@ const allowedOrigins = new Set(
 
 // Requests without an Origin header (the native app, curl, server-to-server
 // webhooks) are not browser cross-site requests, so they are let through.
+// Any page served from this machine (Expo web on any dev port) may call the API.
+const LOCAL_DEV_ORIGIN = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
+
 function isAllowedOrigin(origin) {
-  return !origin || allowedOrigins.has(origin);
+  return !origin || allowedOrigins.has(origin) || LOCAL_DEV_ORIGIN.test(origin);
 }
 
 const corsOptions = {
