@@ -48,7 +48,9 @@ export function Button({
           colors={
             variant === "gold"
               ? ["#FFF8E9", colors.gold, "#2B1A1E"]
-              : ["#D45B7A", colors.pink, "#7C0015"]
+              : disabled
+                ? ["#B9A3A8", "#A9939A", "#8E7C82"]
+                : ["#D45B7A", colors.pink, "#7C0015"]
           }
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
@@ -61,7 +63,7 @@ export function Button({
         maxFontSizeMultiplier={1.3}
         style={[
           styles.buttonText,
-          variant === "primary" && { color: "#FFFDFC" },
+          variant === "primary" && { color: disabled ? "#3B2A2E" : "#FFFDFC" },
           variant === "gold" && { color: "#2B1A1E" },
           variant === "ghost" && { color: colors.muted },
         ]}
@@ -80,12 +82,11 @@ export function Button({
       onPress={onPress}
       style={({ pressed }) => [
         pressed && { opacity: 0.9, transform: [{ scale: 0.985 }] },
-        disabled && { opacity: 0.45 },
       ]}
     >
       {variant === "primary" ? (
         <LinearGradient
-          colors={["#D45B7A", colors.pink, "#7C0015"]}
+          colors={disabled ? ["#CDB5BB", "#B9A3A8", "#A9939A"] : ["#D45B7A", colors.pink, "#7C0015"]}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={[styles.button, styles.primary]}
