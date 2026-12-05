@@ -533,7 +533,7 @@ export function EventsHub({ ports, mode, defaultCity, profileVibes, relationship
         </View>
         <View style={{ gap: 12 }}>
           <View style={shared.row}>
-            <Text style={styles.sectionLabel}>DATE PACKAGES</Text>
+            <Text style={coachStyles.packageSectionLabel}>DATE PACKAGES</Text>
             <View style={shared.spacer}/>
             <Pressable onPress={() => onOpenDatePlan()}><Text style={coachStyles.inlineLink}>Open concierge</Text></Pressable>
           </View>
@@ -673,14 +673,14 @@ function DatePackageCard({ item, onPlan }: {
     <View style={{ flex: 1 }}>
       <View style={shared.row}>
         <View style={{ flex: 1 }}>
-          <Text style={styles.cardTitle}>{item.title}</Text>
-          <Text style={coachStyles.eventMeta}>{item.city} · {item.duration}</Text>
+          <Text style={coachStyles.packageTitle}>{item.title}</Text>
+          <Text style={coachStyles.packageMeta}>{item.city} · {item.duration}</Text>
         </View>
         <View style={coachStyles.packageTier}><Text style={coachStyles.packageTierText}>{item.tier}</Text></View>
       </View>
-      <Text style={styles.helper}>{item.includes.join(' · ')}</Text>
+      <Text style={coachStyles.packageIncludes}>{item.includes.join(' · ')}</Text>
       <View style={coachStyles.eventFooter}>
-        <View style={coachStyles.eventTag}><PremiumIcon name="shield-checkmark" tone="gold" size={24} iconSize={11}/><Text style={coachStyles.eventTagText}>{item.safety}</Text></View>
+        <View style={coachStyles.eventTag}><PremiumIcon name="shield-checkmark" tone="gold" size={24} iconSize={11}/><Text style={coachStyles.packageSafetyText}>{item.safety}</Text></View>
       </View>
       <View style={coachStyles.packageFooter}>
         <Text style={coachStyles.packagePrice}>{item.price}</Text>
