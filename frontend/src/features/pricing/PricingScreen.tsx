@@ -206,7 +206,7 @@ export function Pricing({
               <Text
                 style={[
                   pricingStyles.billingText,
-                  billing === "monthly" && { color: colors.ivory },
+                  billing === "monthly" && { color: colors.textInverse },
                 ]}
               >
                 Monthly
@@ -222,7 +222,7 @@ export function Pricing({
               <Text
                 style={[
                   pricingStyles.billingText,
-                  billing === "annual" && { color: colors.ivory },
+                  billing === "annual" && { color: colors.textInverse },
                 ]}
               >
                 Annual
@@ -355,7 +355,7 @@ export function Pricing({
                     <Text
                       style={[
                         shared.body,
-                        { color: colors.ivory, marginLeft: 10, flex: 1 },
+                        { color: colors.textInverse, marginLeft: 10, flex: 1 },
                       ]}
                     >
                       {x}
@@ -428,7 +428,7 @@ export function Pricing({
                 <Text
                   style={[
                     pricingStyles.executiveTitle,
-                    { color: colors.ivory },
+                    { color: colors.textInverse },
                   ]}
                 >
                   {executivePlan.name}
@@ -457,7 +457,7 @@ export function Pricing({
                 <Text
                   style={[
                     shared.body,
-                    { color: colors.ivory, marginLeft: 10, flex: 1 },
+                    { color: colors.textInverse, marginLeft: 10, flex: 1 },
                   ]}
                 >
                   {x}
@@ -697,7 +697,7 @@ export function Pricing({
                     <Text
                       style={[
                         shared.body,
-                        { flex: 1, marginLeft: 8, color: colors.ivory },
+                        { flex: 1, marginLeft: 8, color: colors.textInverse },
                       ]}
                     >
                       {item}
@@ -965,7 +965,7 @@ function MembershipCheckoutSheet({
                   <Text
                     style={[
                       shared.body,
-                      { color: colors.ivory, marginLeft: 9, flex: 1 },
+                      { color: colors.textInverse, marginLeft: 9, flex: 1 },
                     ]}
                   >
                     {feature}

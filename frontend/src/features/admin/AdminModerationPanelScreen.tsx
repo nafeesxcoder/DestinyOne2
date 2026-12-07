@@ -1143,7 +1143,7 @@ function ModerationCaseCard({item,onFreeze,onEscalate,onResolve,onEvidence}:{ite
     <View style={shared.row}>
       <View style={[adminOpsStyles.riskDot,riskStyle]}/>
       <View style={{flex:1}}>
-        <Text style={styles.cardTitle}>{item.member}</Text>
+        <Text style={[styles.cardTitle, { color: "#FFFDFC" }]}>{item.member}</Text>
         <Text style={adminOpsStyles.caseMeta}>{item.category.replace('_',' ')} · SLA {item.slaHours}h · score {item.riskScore}</Text>
       </View>
       <View style={[adminOpsStyles.riskPill,riskStyle]}><Text style={adminOpsStyles.riskText}>{item.risk}</Text></View>

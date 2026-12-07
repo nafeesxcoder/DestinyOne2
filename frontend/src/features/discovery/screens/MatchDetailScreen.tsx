@@ -373,7 +373,7 @@ function TrustBadges({ match }: { match: Match }) {
           size={38}
           iconSize={18}
         />
-        <Text style={[styles.cardTitle, { marginLeft: 8 }]}>Trust profile</Text>
+        <Text style={[styles.cardTitle, { marginLeft: 8, color: "#FFFDFC" }]}>Trust profile</Text>
       </View>
       <View style={coachStyles.badgeRow}>
         {badges.map((badge) => (
