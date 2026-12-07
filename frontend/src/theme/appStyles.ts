@@ -2863,7 +2863,7 @@ export const readinessStyles=StyleSheet.create({
   scoreValue:{fontFamily:'Poppins_700Bold',fontSize:27,color:colors.plum,lineHeight:31},
   scoreLabel:{fontFamily:'Poppins_700Bold',fontSize:8.5,letterSpacing:1,color:'#B98A2F'},
   heroEyebrow:{fontFamily:'Poppins_700Bold',fontSize:9,letterSpacing:1.1,color:'#F4D170'},
-  heroTitle:{fontFamily:'Poppins_700Bold',fontSize:21,color:colors.ivory,marginTop:2},
+  heroTitle:{fontFamily:'Poppins_700Bold',fontSize:21,color:'#FFFDFC',marginTop:2},
   heroBody:{fontFamily:'Poppins_400Regular',fontSize:11.5,lineHeight:17,color:'#F4DDE1',marginTop:4},
   progressTrack:{height:7,borderRadius:8,backgroundColor:'rgba(255,255,255,.2)',overflow:'hidden'},
   progressFill:{height:'100%',borderRadius:8,backgroundColor:colors.gold},
