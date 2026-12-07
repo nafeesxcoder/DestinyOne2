@@ -425,7 +425,7 @@ const styles = StyleSheet.create({
     fontSize: typeScale.caption,
     letterSpacing: 0,
     textTransform: "uppercase",
-    color: colors.gold,
+    color: "#7A5A12",
   },
   h1: {
     fontFamily: "Poppins_700Bold",
