@@ -262,7 +262,7 @@ function AlignmentBridge({
           iconSize={20}
         />
         <View style={{ flex: 1 }}>
-          <Text style={styles.sectionLabel}>THE ALIGNMENT BRIDGE</Text>
+          <Text style={[styles.sectionLabel, { color: "#F4B6C6" }]}>THE ALIGNMENT BRIDGE</Text>
           <Text style={passportStyles.bridgeTitle}>
             Clarity before chemistry.
           </Text>
