@@ -1186,7 +1186,7 @@ Object.assign(styles as Record<string, any>, {
   matchName:{color:colors.textInverse},
   detailName:{color:colors.textInverse},
   yesText:{color:colors.textInverse},
-  bigMatch:{color:colors.textInverse},
+  bigMatch:{color:colors.ivory},
   likeText:{color:colors.textInverse},
   valueTagText:{color:colors.textInverse},
   focusedCard:{backgroundColor:colors.selectedSurface,borderColor:colors.selectedBorder},
