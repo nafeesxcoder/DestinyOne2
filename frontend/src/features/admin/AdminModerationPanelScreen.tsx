@@ -400,18 +400,18 @@ export function AdminModerationPanelScreen({reports,blockedCount,runtime,onBack}
   ] as const;
   const giftCommerceOps=buildGiftOperationsSnapshot({staleInventoryCities:0,lowStockItems:3,failedProviderJobs:0,failedNotifications:0,openDisputes:reports.filter(report=>/gift|delivery|damaged/i.test(`${report.reason} ${report.details??''}`)).length});
   return <LinearGradient colors={['#FFFDFC',colors.black,colors.black]} style={{flex:1}}><SafeAreaView style={shared.safe}><View style={coachStyles.header}><Pressable onPress={onBack} style={styles.backButton}><PremiumIcon name="arrow-back" tone="dark" size={42} iconSize={20}/></Pressable><Text style={[styles.cardTitle,{marginLeft:12}]}>Trust Ops Preview</Text></View><ScrollView contentContainerStyle={coachStyles.content} showsVerticalScrollIndicator={false}>
-    <View style={ventureStyles.hero}><PremiumIcon name="analytics" tone="plum" size={70} iconSize={32}/><Text style={launchStyles.scriptHero}>Safety scales with operations</Text><Text style={[shared.h1,{textAlign:'center'}]}>Moderation dashboard.</Text><Text style={[shared.body,{textAlign:'center'}]}>Reports, blocks, scam signals, trust checks and support escalations now flow into one human-review queue.</Text></View>
+    <View style={ventureStyles.hero}><PremiumIcon name="analytics" tone="plum" size={70} iconSize={32}/><Text style={launchStyles.scriptHero}>Safety scales with operations</Text><Text style={[shared.h1,{textAlign:'center'}]}>Moderation dashboard.</Text><Text style={[shared.body,{textAlign:'center',color:'#5A4A4E'}]}>Reports, blocks, scam signals, trust checks and support escalations now flow into one human-review queue.</Text></View>
     <View style={adminOpsStyles.statGrid}><AdminOpsStat value={`${summary.total}`} label="open cases"/><AdminOpsStat value={`${summary.highOrCritical}`} label="high risk"/><AdminOpsStat value={`${summary.humanReview}`} label="human review"/><AdminOpsStat value={`${summary.fastestSlaHours}h`} label="fastest SLA"/></View>
     <GiftCommerceOpsCard snapshot={giftCommerceOps}/>
     <TrustOpsSlaCard snapshot={trustOpsSnapshot}/>
     <View style={adminOpsStyles.statusCard}><MiniPremiumIcon name="checkmark-circle" tone="gold" size={30} iconSize={14}/><Text style={adminOpsStyles.statusText}>{opsNote}</Text></View>
-    <View style={adminOpsStyles.tabRow}>{(['queue','reports','playbooks','audit'] as const).map(item=><Pressable key={item} onPress={()=>setTab(item)} style={[adminOpsStyles.tab,tab===item&&adminOpsStyles.tabOn]}><Text style={[adminOpsStyles.tabText,tab===item&&{color:colors.ivory}]}>{item==='queue'?'Queue':item==='reports'?'Reports':item==='playbooks'?'Playbooks':'Audit'}</Text></Pressable>)}</View>
-    {tab==='queue'&&<View style={ventureStyles.section}><Text style={styles.sectionLabel}>LIVE REVIEW QUEUE</Text>{visibleQueue.map(item=><ModerationCaseCard key={item.id} item={item} onFreeze={()=>updateCase(item,'frozen','chat/payment abilities frozen pending review')} onEscalate={()=>updateCase(item,'escalated','escalated to senior Trust Ops')} onResolve={()=>updateCase(item,'resolved','case resolved with reviewer note')} onEvidence={()=>setOpsNote(`${item.member}: evidence packet includes ${item.evidence.join(', ')}`)}/>)}</View>}
-    {tab==='reports'&&<View style={ventureStyles.section}><Text style={styles.sectionLabel}>SESSION REPORTS</Text>{reports.length?reports.slice().reverse().map(report=><View key={report.id} style={adminOpsStyles.reportCard}><View style={shared.row}><MiniPremiumIcon name="flag-outline" tone="ruby" size={30} iconSize={14}/><Text style={[styles.cardTitle,{flex:1}]}>Report on {report.matchId}</Text><Text style={adminOpsStyles.timeText}>{new Date(report.createdAt).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}</Text></View><Text style={styles.helper}>{report.reason}</Text>{!!report.details&&<Text style={adminOpsStyles.reportDetails}>{report.details}</Text>}<View style={adminOpsStyles.reportFooter}><Text style={adminOpsStyles.footerText}>Preview session copy · production reports create a private Trust Ops case automatically</Text></View></View>):<View style={adminOpsStyles.emptyCard}><PremiumIcon name="shield-checkmark" tone="gold" size={46} iconSize={21}/><Text style={styles.cardTitle}>No local reports yet</Text><Text style={styles.helper}>Use any profile/chat safety menu → Report to create a live moderation item.</Text></View>}</View>}
-    {tab==='playbooks'&&<View style={ventureStyles.section}><Text style={styles.sectionLabel}>AUTOMATION GUARDS</Text>{automationGuards.map(([title,body],index)=><ChecklistRow key={title} title={title} body={body} done={index<3}/>)}
+    <View style={adminOpsStyles.tabRow}>{(['queue','reports','playbooks','audit'] as const).map(item=><Pressable key={item} onPress={()=>setTab(item)} style={[adminOpsStyles.tab,tab===item&&adminOpsStyles.tabOn]}><Text style={[adminOpsStyles.tabText,tab===item&&{color:colors.textInverse}]}>{item==='queue'?'Queue':item==='reports'?'Reports':item==='playbooks'?'Playbooks':'Audit'}</Text></Pressable>)}</View>
+    {tab==='queue'&&<View style={ventureStyles.section}><Text style={adminOpsStyles.pageLabel}>LIVE REVIEW QUEUE</Text>{visibleQueue.map(item=><ModerationCaseCard key={item.id} item={item} onFreeze={()=>updateCase(item,'frozen','chat/payment abilities frozen pending review')} onEscalate={()=>updateCase(item,'escalated','escalated to senior Trust Ops')} onResolve={()=>updateCase(item,'resolved','case resolved with reviewer note')} onEvidence={()=>setOpsNote(`${item.member}: evidence packet includes ${item.evidence.join(', ')}`)}/>)}</View>}
+    {tab==='reports'&&<View style={ventureStyles.section}><Text style={adminOpsStyles.pageLabel}>SESSION REPORTS</Text>{reports.length?reports.slice().reverse().map(report=><View key={report.id} style={adminOpsStyles.reportCard}><View style={shared.row}><MiniPremiumIcon name="flag-outline" tone="ruby" size={30} iconSize={14}/><Text style={[styles.cardTitle,{flex:1,color:'#FFFDFC'}]}>Report on {report.matchId}</Text><Text style={adminOpsStyles.timeText}>{new Date(report.createdAt).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}</Text></View><Text style={adminOpsStyles.opsHelper}>{report.reason}</Text>{!!report.details&&<Text style={adminOpsStyles.reportDetails}>{report.details}</Text>}<View style={adminOpsStyles.reportFooter}><Text style={adminOpsStyles.footerText}>Preview session copy · production reports create a private Trust Ops case automatically</Text></View></View>):<View style={adminOpsStyles.emptyCard}><PremiumIcon name="shield-checkmark" tone="gold" size={46} iconSize={21}/><Text style={styles.cardTitle}>No local reports yet</Text><Text style={styles.helper}>Use any profile/chat safety menu → Report to create a live moderation item.</Text></View>}</View>}
+    {tab==='playbooks'&&<View style={ventureStyles.section}><Text style={adminOpsStyles.pageLabel}>AUTOMATION GUARDS</Text>{automationGuards.map(([title,body],index)=><ChecklistRow key={title} title={title} body={body} done={index<3}/>)}
       <View style={coachStyles.boundaryCard}><PremiumIcon name="warning" tone="gold" size={44} iconSize={19}/><View style={{flex:1}}><Text style={styles.cardTitle}>Human-first safety</Text><Text style={styles.helper}>AI can prioritize and freeze risky surfaces, but permanent bans, sensitive identity decisions and billing-impact actions need human review.</Text></View></View>
     </View>}
-    {tab==='audit'&&<View style={ventureStyles.section}><PilotReadinessCard snapshot={pilotReadinessSnapshot}/><BackendLaunchGateCard snapshot={backendLaunchSnapshot}/><CityDensityReadinessCard snapshot={cityDensitySnapshot}/><GrowthEngineReadinessCard snapshot={growthEngineSnapshot}/><MonetizationOperationsCard snapshot={monetizationOperationsSnapshot}/><PaymentEntitlementGateCard snapshot={paymentEntitlementSnapshot}/><NotificationReadinessCard snapshot={notificationSnapshot}/><GiftFulfillmentReadinessCard snapshot={giftFulfillmentSnapshot}/><PlacesReservationReadinessCard snapshot={placesReservationSnapshot}/><ObservabilityReadinessCard snapshot={observabilitySnapshot}/><AbuseFraudReadinessCard snapshot={abuseFraudSnapshot}/><TrustOpsSlaCard snapshot={trustOpsSnapshot}/><LegalStoreOpsCard snapshot={legalOpsSnapshot}/><P1OperationsCard snapshot={p1Snapshot}/><ProductQualityCard snapshot={qualitySnapshot}/><InteractionQualityCard snapshot={interactionSnapshot}/><PolicyComplianceCard snapshot={policyComplianceSnapshot}/><StoreReviewCard snapshot={storeReviewSnapshot}/><ReleaseReadinessCard snapshot={releaseSnapshot}/><Text style={styles.sectionLabel}>AUDIT READINESS</Text>{([
+    {tab==='audit'&&<View style={ventureStyles.section}><PilotReadinessCard snapshot={pilotReadinessSnapshot}/><BackendLaunchGateCard snapshot={backendLaunchSnapshot}/><CityDensityReadinessCard snapshot={cityDensitySnapshot}/><GrowthEngineReadinessCard snapshot={growthEngineSnapshot}/><MonetizationOperationsCard snapshot={monetizationOperationsSnapshot}/><PaymentEntitlementGateCard snapshot={paymentEntitlementSnapshot}/><NotificationReadinessCard snapshot={notificationSnapshot}/><GiftFulfillmentReadinessCard snapshot={giftFulfillmentSnapshot}/><PlacesReservationReadinessCard snapshot={placesReservationSnapshot}/><ObservabilityReadinessCard snapshot={observabilitySnapshot}/><AbuseFraudReadinessCard snapshot={abuseFraudSnapshot}/><TrustOpsSlaCard snapshot={trustOpsSnapshot}/><LegalStoreOpsCard snapshot={legalOpsSnapshot}/><P1OperationsCard snapshot={p1Snapshot}/><ProductQualityCard snapshot={qualitySnapshot}/><InteractionQualityCard snapshot={interactionSnapshot}/><PolicyComplianceCard snapshot={policyComplianceSnapshot}/><StoreReviewCard snapshot={storeReviewSnapshot}/><ReleaseReadinessCard snapshot={releaseSnapshot}/><Text style={adminOpsStyles.pageLabel}>AUDIT READINESS</Text>{([
       ['Reviewer notes','Every freeze, escalation and resolution needs reviewer ID + note.'],
       ['Evidence packet','Reports, chat IDs, gift/payment events, profile edits and block graph stay linked.'],
       ['Member notification','Warnings and support outcomes are sent without exposing reporter identity.'],
@@ -426,13 +426,13 @@ function AdminOpsStat({value,label}:{value:string;label:string}){
 }
 
 function GiftCommerceOpsCard({snapshot}:{snapshot:ReturnType<typeof buildGiftOperationsSnapshot>}){
-  return <View style={adminOpsStyles.backendLaunchCard}><View style={shared.row}><PremiumIcon name="gift" tone={snapshot.health==='healthy'?'gold':'ruby'} size={52} iconSize={24}/><View style={{flex:1,marginLeft:10}}><Text style={styles.kicker}>GIFT COMMERCE CONTROL CENTER</Text><Text style={adminOpsStyles.qualityTitle}>{snapshot.health==='healthy'?'Providers healthy':'Operations need attention'}</Text><Text style={styles.helper}>Merchant inventory, courier jobs, confirmations, disputes and retry alerts share one private operations queue.</Text></View></View><View style={adminOpsStyles.areaGrid}>{snapshot.metrics.map(metric=><View key={metric.label} style={adminOpsStyles.areaPill}><Text style={adminOpsStyles.areaLabel}>{metric.label}</Text><Text style={adminOpsStyles.areaScore}>{metric.value}</Text></View>)}</View><View style={adminOpsStyles.nextOpsCard}><MiniPremiumIcon name="notifications-outline" tone="gold" size={30} iconSize={14}/><Text style={adminOpsStyles.nextOpsText}>Provider failures retry with exponential backoff; dead-letter jobs create an incident alert for on-call review.</Text></View></View>
+  return <View style={adminOpsStyles.backendLaunchCard}><View style={shared.row}><PremiumIcon name="gift" tone={snapshot.health==='healthy'?'gold':'ruby'} size={52} iconSize={24}/><View style={{flex:1,marginLeft:10}}><Text style={adminOpsStyles.opsKicker}>GIFT COMMERCE CONTROL CENTER</Text><Text style={adminOpsStyles.qualityTitle}>{snapshot.health==='healthy'?'Providers healthy':'Operations need attention'}</Text><Text style={adminOpsStyles.opsHelper}>Merchant inventory, courier jobs, confirmations, disputes and retry alerts share one private operations queue.</Text></View></View><View style={adminOpsStyles.areaGrid}>{snapshot.metrics.map(metric=><View key={metric.label} style={adminOpsStyles.areaPill}><Text style={adminOpsStyles.areaLabel}>{metric.label}</Text><Text style={adminOpsStyles.areaScore}>{metric.value}</Text></View>)}</View><View style={adminOpsStyles.nextOpsCard}><MiniPremiumIcon name="notifications-outline" tone="gold" size={30} iconSize={14}/><Text style={adminOpsStyles.nextOpsText}>Provider failures retry with exponential backoff; dead-letter jobs create an incident alert for on-call review.</Text></View></View>
 }
 
 function PilotReadinessCard({snapshot}:{snapshot:PilotReadinessSnapshot}){
   const ready=snapshot.status==='Ready for controlled city pilot';
   return <View style={adminOpsStyles.backendLaunchCard}>
-    <View style={shared.row}><PremiumIcon name={ready?'rocket':'flag-outline'} tone={ready?'gold':'ruby'} size={54} iconSize={25}/><View style={{flex:1,marginLeft:10}}><Text style={styles.kicker}>{snapshot.pilotCity.toUpperCase()} CONTROLLED PILOT GATE</Text><Text style={adminOpsStyles.qualityTitle}>{snapshot.status} · {snapshot.evidencePercent}%</Text><Text style={styles.helper}>Only hosted, staffed, device-tested and live operational evidence advances this gate.</Text></View></View>
+    <View style={shared.row}><PremiumIcon name={ready?'rocket':'flag-outline'} tone={ready?'gold':'ruby'} size={54} iconSize={25}/><View style={{flex:1,marginLeft:10}}><Text style={adminOpsStyles.opsKicker}>{snapshot.pilotCity.toUpperCase()} CONTROLLED PILOT GATE</Text><Text style={adminOpsStyles.qualityTitle}>{snapshot.status} · {snapshot.evidencePercent}%</Text><Text style={adminOpsStyles.opsHelper}>Only hosted, staffed, device-tested and live operational evidence advances this gate.</Text></View></View>
     <View style={adminOpsStyles.qualityTrack}><View style={[adminOpsStyles.qualityFill,{width:`${snapshot.evidencePercent}%`}]}/></View>
     <View style={adminOpsStyles.areaGrid}><View style={adminOpsStyles.areaPill}><Text style={adminOpsStyles.areaLabel}>Evidence</Text><Text style={adminOpsStyles.areaScore}>{snapshot.readyCount}/{snapshot.total}</Text></View><View style={adminOpsStyles.areaPill}><Text style={adminOpsStyles.areaLabel}>Devices</Text><Text style={adminOpsStyles.areaScore}>{snapshot.deviceJourneysPassed}/2</Text></View><View style={adminOpsStyles.areaPill}><Text style={adminOpsStyles.areaLabel}>Liquidity</Text><Text style={adminOpsStyles.areaScore}>{snapshot.liquidityWeeksVerified}/{snapshot.requiredLiquidityWeeks}w</Text></View><View style={adminOpsStyles.areaPill}><Text style={adminOpsStyles.areaLabel}>Blockers</Text><Text style={adminOpsStyles.areaScore}>{snapshot.blockers.length}</Text></View></View>
     <View style={adminOpsStyles.nextOpsCard}><MiniPremiumIcon name="navigate-circle-outline" tone="gold" size={30} iconSize={14}/><Text style={adminOpsStyles.nextOpsText}>{snapshot.nextBestStep}</Text></View>
@@ -442,7 +442,7 @@ function PilotReadinessCard({snapshot}:{snapshot:PilotReadinessSnapshot}){
 
 function CityDensityReadinessCard({snapshot}:{snapshot:CityDensitySnapshot}){
   return <View style={cityDensityStyles.auditCard}>
-    <View style={shared.row}><PremiumIcon name="map" tone="gold" size={48} iconSize={22}/><View style={{flex:1,marginLeft:10}}><Text style={styles.kicker}>CITY DENSITY GATE</Text><Text style={adminOpsStyles.qualityTitle}>{snapshot.status} · {snapshot.score}%</Text><Text style={styles.helper}>Liquidity is measured by reciprocal candidates and healthy outcomes, never waitlist size alone.</Text></View></View>
+    <View style={shared.row}><PremiumIcon name="map" tone="gold" size={48} iconSize={22}/><View style={{flex:1,marginLeft:10}}><Text style={adminOpsStyles.opsKicker}>CITY DENSITY GATE</Text><Text style={adminOpsStyles.qualityTitle}>{snapshot.status} · {snapshot.score}%</Text><Text style={adminOpsStyles.opsHelper}>Liquidity is measured by reciprocal candidates and healthy outcomes, never waitlist size alone.</Text></View></View>
     <View style={adminOpsStyles.qualityTrack}><View style={[adminOpsStyles.qualityFill,{width:`${snapshot.score}%`}]}/></View>
     <View style={adminOpsStyles.areaGrid}><View style={adminOpsStyles.areaPill}><Text style={adminOpsStyles.areaLabel}>Source</Text><Text style={adminOpsStyles.areaScore}>{snapshot.sourceControlScore}%</Text></View><View style={adminOpsStyles.areaPill}><Text style={adminOpsStyles.areaLabel}>Controls</Text><Text style={adminOpsStyles.areaScore}>{snapshot.sourceControlReady}/{snapshot.sourceControlTotal}</Text></View><View style={adminOpsStyles.areaPill}><Text style={adminOpsStyles.areaLabel}>Expansion</Text><Text style={adminOpsStyles.areaScore}>{snapshot.readyMarkets}</Text></View><View style={adminOpsStyles.areaPill}><Text style={adminOpsStyles.areaLabel}>Live data</Text><Text style={adminOpsStyles.areaScore}>{snapshot.liveMetricsConnected?'Yes':'No'}</Text></View></View>
     <View style={cityDensityStyles.marketGrid}>{snapshot.markets.map(market=><View key={market.city} style={cityDensityStyles.marketCard}><View style={shared.row}><Text style={cityDensityStyles.marketName}>{market.city}</Text><Text style={cityDensityStyles.marketScore}>{market.score}%</Text></View><Text style={cityDensityStyles.marketStatus}>{market.status}</Text><Text style={cityDensityStyles.marketBody}>{market.nextAction}</Text></View>)}</View>
@@ -452,7 +452,7 @@ function CityDensityReadinessCard({snapshot}:{snapshot:CityDensitySnapshot}){
 
 function GrowthEngineReadinessCard({snapshot}:{snapshot:GrowthEngineSnapshot}){
   return <View style={cityDensityStyles.auditCard}>
-    <View style={shared.row}><PremiumIcon name="trending-up" tone="rose" size={48} iconSize={22}/><View style={{flex:1,marginLeft:10}}><Text style={styles.kicker}>GROWTH ENGINE GATE</Text><Text style={adminOpsStyles.qualityTitle}>{snapshot.status} · {snapshot.score}%</Text><Text style={styles.helper}>Growth is measured from verified profile to retained member and accepted date, with consent and safety guardrails.</Text></View></View>
+    <View style={shared.row}><PremiumIcon name="trending-up" tone="rose" size={48} iconSize={22}/><View style={{flex:1,marginLeft:10}}><Text style={adminOpsStyles.opsKicker}>GROWTH ENGINE GATE</Text><Text style={adminOpsStyles.qualityTitle}>{snapshot.status} · {snapshot.score}%</Text><Text style={adminOpsStyles.opsHelper}>Growth is measured from verified profile to retained member and accepted date, with consent and safety guardrails.</Text></View></View>
     <View style={adminOpsStyles.qualityTrack}><View style={[adminOpsStyles.qualityFill,{width:`${snapshot.score}%`}]}/></View>
     <View style={adminOpsStyles.areaGrid}><View style={adminOpsStyles.areaPill}><Text style={adminOpsStyles.areaLabel}>Source</Text><Text style={adminOpsStyles.areaScore}>{snapshot.sourceControlScore}%</Text></View><View style={adminOpsStyles.areaPill}><Text style={adminOpsStyles.areaLabel}>Controls</Text><Text style={adminOpsStyles.areaScore}>{snapshot.sourceControlReady}/{snapshot.sourceControlTotal}</Text></View><View style={adminOpsStyles.areaPill}><Text style={adminOpsStyles.areaLabel}>Live events</Text><Text style={adminOpsStyles.areaScore}>{snapshot.liveEventCount}</Text></View><View style={adminOpsStyles.areaPill}><Text style={adminOpsStyles.areaLabel}>Conversions</Text><Text style={adminOpsStyles.areaScore}>{snapshot.verifiedConversions}</Text></View></View>
     <View style={adminOpsStyles.qualityRows}>{snapshot.blockers.map((blocker,index)=><View key={blocker} style={adminOpsStyles.qualityRow}><MiniPremiumIcon name={index===0?'analytics-outline':'lock-closed-outline'} tone="rose" size={28} iconSize={13}/><Text style={[adminOpsStyles.qualityRowBody,{flex:1}]}>{blocker}</Text></View>)}</View>
@@ -481,9 +481,9 @@ function BackendLaunchGateCard({snapshot}:{snapshot:BackendLaunchSnapshot}){
     <View style={shared.row}>
       <PremiumIcon name={ready?'cloud-done':'cloud-upload-outline'} tone={ready?'gold':'rose'} size={54} iconSize={25}/>
       <View style={{flex:1,marginLeft:10}}>
-        <Text style={styles.kicker}>AWS BACKEND INTEGRATION GATE</Text>
+        <Text style={adminOpsStyles.opsKicker}>AWS BACKEND INTEGRATION GATE</Text>
         <Text style={adminOpsStyles.qualityTitle}>{snapshot.status} · {snapshot.score}%</Text>
-        <Text style={styles.helper}>{snapshot.readyCount}/{snapshot.total} backend gates ready. Schema can be ready while OTP/SMS, server secrets and monitoring remain final launch work.</Text>
+        <Text style={adminOpsStyles.opsHelper}>{snapshot.readyCount}/{snapshot.total} backend gates ready. Schema can be ready while OTP/SMS, server secrets and monitoring remain final launch work.</Text>
       </View>
     </View>
     <View style={adminOpsStyles.qualityTrack}><View style={[adminOpsStyles.qualityFill,{width:`${snapshot.score}%`}]}/></View>
@@ -534,9 +534,9 @@ function MonetizationOperationsCard({snapshot}:{snapshot:MonetizationOperationsS
     <View style={shared.row}>
       <PremiumIcon name={ready?'cash':'analytics-outline'} tone={ready?'gold':'ruby'} size={54} iconSize={25}/>
       <View style={{flex:1,marginLeft:10}}>
-        <Text style={styles.kicker}>MONETIZATION OPERATIONS GATE</Text>
+        <Text style={adminOpsStyles.opsKicker}>MONETIZATION OPERATIONS GATE</Text>
         <Text style={adminOpsStyles.qualityTitle}>{snapshot.status} · {snapshot.evidencePercent}%</Text>
-        <Text style={styles.helper}>Live receipts, provider reconciliation and finance evidence stay at zero until real sandbox/store transactions are verified.</Text>
+        <Text style={adminOpsStyles.opsHelper}>Live receipts, provider reconciliation and finance evidence stay at zero until real sandbox/store transactions are verified.</Text>
       </View>
     </View>
     <View style={adminOpsStyles.qualityTrack}><View style={[adminOpsStyles.qualityFill,{width:`${snapshot.evidencePercent}%`}]}/></View>
@@ -559,9 +559,9 @@ function PaymentEntitlementGateCard({snapshot}:{snapshot:PaymentEntitlementSnaps
     <View style={shared.row}>
       <PremiumIcon name={ready?'card':'card-outline'} tone={ready?'gold':'ruby'} size={54} iconSize={25}/>
       <View style={{flex:1,marginLeft:10}}>
-        <Text style={styles.kicker}>PAYMENTS / ENTITLEMENTS GATE</Text>
+        <Text style={adminOpsStyles.opsKicker}>PAYMENTS / ENTITLEMENTS GATE</Text>
         <Text style={adminOpsStyles.qualityTitle}>{snapshot.status} · {snapshot.score}%</Text>
-        <Text style={styles.helper}>{snapshot.readyCount}/{snapshot.total} billing gates ready. Paid UI can be preview-ready while App Store products, receipts and webhooks remain final launch work.</Text>
+        <Text style={adminOpsStyles.opsHelper}>{snapshot.readyCount}/{snapshot.total} billing gates ready. Paid UI can be preview-ready while App Store products, receipts and webhooks remain final launch work.</Text>
       </View>
     </View>
     <View style={adminOpsStyles.qualityTrack}><View style={[adminOpsStyles.qualityFill,{width:`${snapshot.score}%`}]}/></View>
@@ -610,9 +610,9 @@ function NotificationReadinessCard({snapshot}:{snapshot:NotificationReadinessSna
     <View style={shared.row}>
       <PremiumIcon name={ready?'notifications':'notifications-outline'} tone={ready?'gold':'rose'} size={54} iconSize={25}/>
       <View style={{flex:1,marginLeft:10}}>
-        <Text style={styles.kicker}>NOTIFICATIONS / ALERTS GATE</Text>
+        <Text style={adminOpsStyles.opsKicker}>NOTIFICATIONS / ALERTS GATE</Text>
         <Text style={adminOpsStyles.qualityTitle}>{snapshot.status} · {snapshot.score}%</Text>
-        <Text style={styles.helper}>{snapshot.readyCount}/{snapshot.total} notification gates ready. Push provider and physical-device QA stay final launch work until real credentials are connected.</Text>
+        <Text style={adminOpsStyles.opsHelper}>{snapshot.readyCount}/{snapshot.total} notification gates ready. Push provider and physical-device QA stay final launch work until real credentials are connected.</Text>
       </View>
     </View>
     <View style={adminOpsStyles.qualityTrack}><View style={[adminOpsStyles.qualityFill,{width:`${snapshot.score}%`}]}/></View>
@@ -661,9 +661,9 @@ function GiftFulfillmentReadinessCard({snapshot}:{snapshot:GiftFulfillmentReadin
     <View style={shared.row}>
       <PremiumIcon name={ready?'gift':'gift-outline'} tone={ready?'gold':'rose'} size={54} iconSize={25}/>
       <View style={{flex:1,marginLeft:10}}>
-        <Text style={styles.kicker}>GIFT FULFILLMENT GATE</Text>
+        <Text style={adminOpsStyles.opsKicker}>GIFT FULFILLMENT GATE</Text>
         <Text style={adminOpsStyles.qualityTitle}>{snapshot.status} · {snapshot.score}%</Text>
-        <Text style={styles.helper}>{snapshot.readyCount}/{snapshot.total} gift operations ready. Catalog and private-recipient preview can be ready while delivery partners, webhooks and live QA remain final launch work.</Text>
+        <Text style={adminOpsStyles.opsHelper}>{snapshot.readyCount}/{snapshot.total} gift operations ready. Catalog and private-recipient preview can be ready while delivery partners, webhooks and live QA remain final launch work.</Text>
       </View>
     </View>
     <View style={adminOpsStyles.qualityTrack}><View style={[adminOpsStyles.qualityFill,{width:`${snapshot.score}%`}]}/></View>
@@ -712,9 +712,9 @@ function PlacesReservationReadinessCard({snapshot}:{snapshot:PlacesReservationRe
     <View style={shared.row}>
       <PremiumIcon name={ready?'calendar':'calendar-outline'} tone={ready?'gold':'rose'} size={54} iconSize={25}/>
       <View style={{flex:1,marginLeft:10}}>
-        <Text style={styles.kicker}>PLACES / RESERVATION GATE</Text>
+        <Text style={adminOpsStyles.opsKicker}>PLACES / RESERVATION GATE</Text>
         <Text style={adminOpsStyles.qualityTitle}>{snapshot.status} · {snapshot.score}%</Text>
-        <Text style={styles.helper}>{snapshot.readyCount}/{snapshot.total} venue gates ready. Curated places can be preview-ready while live hours, reservations, refunds and provider QA remain final launch work.</Text>
+        <Text style={adminOpsStyles.opsHelper}>{snapshot.readyCount}/{snapshot.total} venue gates ready. Curated places can be preview-ready while live hours, reservations, refunds and provider QA remain final launch work.</Text>
       </View>
     </View>
     <View style={adminOpsStyles.qualityTrack}><View style={[adminOpsStyles.qualityFill,{width:`${snapshot.score}%`}]}/></View>
@@ -764,9 +764,9 @@ function ObservabilityReadinessCard({snapshot}:{snapshot:ObservabilityReadinessS
     <View style={shared.row}>
       <PremiumIcon name={ready?'pulse':'pulse-outline'} tone={ready?'gold':'plum'} size={54} iconSize={25}/>
       <View style={{flex:1,marginLeft:10}}>
-        <Text style={styles.kicker}>OBSERVABILITY / PRIVACY GATE</Text>
+        <Text style={adminOpsStyles.opsKicker}>OBSERVABILITY / PRIVACY GATE</Text>
         <Text style={adminOpsStyles.qualityTitle}>{snapshot.status} · {snapshot.score}%</Text>
-        <Text style={styles.helper}>{snapshot.readyCount}/{snapshot.total} monitoring gates ready. Analytics and crash providers stay final launch work, but event payloads must remain privacy-safe now.</Text>
+        <Text style={adminOpsStyles.opsHelper}>{snapshot.readyCount}/{snapshot.total} monitoring gates ready. Analytics and crash providers stay final launch work, but event payloads must remain privacy-safe now.</Text>
       </View>
     </View>
     <View style={adminOpsStyles.qualityTrack}><View style={[adminOpsStyles.qualityFill,{width:`${snapshot.score}%`}]}/></View>
@@ -816,9 +816,9 @@ function AbuseFraudReadinessCard({snapshot}:{snapshot:AbuseFraudReadinessSnapsho
     <View style={shared.row}>
       <PremiumIcon name={ready?'shield-checkmark':'shield-half-outline'} tone={ready?'gold':'ruby'} size={54} iconSize={25}/>
       <View style={{flex:1,marginLeft:10}}>
-        <Text style={styles.kicker}>ABUSE / FRAUD PROTECTION GATE</Text>
+        <Text style={adminOpsStyles.opsKicker}>ABUSE / FRAUD PROTECTION GATE</Text>
         <Text style={adminOpsStyles.qualityTitle}>{snapshot.status} · {snapshot.score}%</Text>
-        <Text style={styles.helper}>{snapshot.readyCount}/{snapshot.total} protection gates ready. Core anti-scam rules are app-ready; device risk, CAPTCHA and real-device drills remain final scale work.</Text>
+        <Text style={adminOpsStyles.opsHelper}>{snapshot.readyCount}/{snapshot.total} protection gates ready. Core anti-scam rules are app-ready; device risk, CAPTCHA and real-device drills remain final scale work.</Text>
       </View>
     </View>
     <View style={adminOpsStyles.qualityTrack}><View style={[adminOpsStyles.qualityFill,{width:`${snapshot.score}%`}]}/></View>
@@ -867,9 +867,9 @@ function TrustOpsSlaCard({snapshot}:{snapshot:TrustOpsSnapshot}){
     <View style={shared.row}>
       <PremiumIcon name={ready?'shield-checkmark':'shield-outline'} tone={ready?'gold':'ruby'} size={54} iconSize={25}/>
       <View style={{flex:1,marginLeft:10}}>
-        <Text style={styles.kicker}>TRUST OPS SLA</Text>
+        <Text style={adminOpsStyles.opsKicker}>TRUST OPS SLA</Text>
         <Text style={adminOpsStyles.qualityTitle}>{snapshot.status} · {snapshot.score}%</Text>
-        <Text style={styles.helper}>{snapshot.readyCount}/{snapshot.total} safety operations gates ready. Source controls exist; staffing, access and drill evidence still decide launch readiness.</Text>
+        <Text style={adminOpsStyles.opsHelper}>{snapshot.readyCount}/{snapshot.total} safety operations gates ready. Source controls exist; staffing, access and drill evidence still decide launch readiness.</Text>
       </View>
     </View>
     <View style={adminOpsStyles.qualityTrack}><View style={[adminOpsStyles.qualityFill,{width:`${snapshot.score}%`}]}/></View>
@@ -917,9 +917,9 @@ function LegalStoreOpsCard({snapshot}:{snapshot:LegalStoreOpsSnapshot}){
     <View style={shared.row}>
       <PremiumIcon name={ready?'ribbon':'document-lock-outline'} tone={ready?'gold':'rose'} size={54} iconSize={25}/>
       <View style={{flex:1,marginLeft:10}}>
-        <Text style={styles.kicker}>LEGAL / STORE OPS</Text>
+        <Text style={adminOpsStyles.opsKicker}>LEGAL / STORE OPS</Text>
         <Text style={adminOpsStyles.qualityTitle}>{snapshot.status} · {snapshot.score}%</Text>
-        <Text style={styles.helper}>{snapshot.readyCount}/{snapshot.total} store/legal gates ready. This keeps Play Store/App Store submission honest before production provider keys go live.</Text>
+        <Text style={adminOpsStyles.opsHelper}>{snapshot.readyCount}/{snapshot.total} store/legal gates ready. This keeps Play Store/App Store submission honest before production provider keys go live.</Text>
       </View>
     </View>
     <View style={adminOpsStyles.qualityTrack}><View style={[adminOpsStyles.qualityFill,{width:`${snapshot.score}%`}]}/></View>
@@ -953,9 +953,9 @@ function P1OperationsCard({snapshot}:{snapshot:P1OperationsSnapshot}){
     <View style={shared.row}>
       <PremiumIcon name={snapshot.status==='P1 ready'?'rocket':'layers-outline'} tone={snapshot.status==='P1 ready'?'gold':'rose'} size={52} iconSize={24}/>
       <View style={{flex:1,marginLeft:10}}>
-        <Text style={styles.kicker}>P1 OPERATIONS</Text>
+        <Text style={adminOpsStyles.opsKicker}>P1 OPERATIONS</Text>
         <Text style={adminOpsStyles.qualityTitle}>{snapshot.status} · {snapshot.score}%</Text>
-        <Text style={styles.helper}>{snapshot.readyCount} ready · {snapshot.startedCount} started · {snapshot.blockedCount} blocked. This is the bridge from polished MVP to real city operations.</Text>
+        <Text style={adminOpsStyles.opsHelper}>{snapshot.readyCount} ready · {snapshot.startedCount} started · {snapshot.blockedCount} blocked. This is the bridge from polished MVP to real city operations.</Text>
       </View>
     </View>
     <View style={adminOpsStyles.qualityTrack}><View style={[adminOpsStyles.qualityFill,{width:`${snapshot.score}%`}]}/></View>
@@ -994,9 +994,9 @@ function ProductQualityCard({snapshot}:{snapshot:ReturnType<typeof buildProductQ
     <View style={shared.row}>
       <PremiumIcon name={snapshot.blockers.length?'warning':'checkmark-circle'} tone={snapshot.blockers.length?'ruby':'gold'} size={52} iconSize={24}/>
       <View style={{flex:1,marginLeft:10}}>
-        <Text style={styles.kicker}>PRODUCT QA</Text>
+        <Text style={adminOpsStyles.opsKicker}>PRODUCT QA</Text>
         <Text style={adminOpsStyles.qualityTitle}>{status} · {snapshot.score}%</Text>
-        <Text style={styles.helper}>{snapshot.readyItems}/{snapshot.totalItems} readiness checks complete. Backend remains last by design.</Text>
+        <Text style={adminOpsStyles.opsHelper}>{snapshot.readyItems}/{snapshot.totalItems} readiness checks complete. Backend remains last by design.</Text>
       </View>
       <Text style={adminOpsStyles.qualityScore}>{snapshot.score}</Text>
     </View>
@@ -1023,9 +1023,9 @@ function InteractionQualityCard({snapshot}:{snapshot:InteractionAuditSnapshot}){
     <View style={shared.row}>
       <PremiumIcon name={criticalOk?'flash':'warning'} tone={criticalOk?'gold':'ruby'} size={52} iconSize={24}/>
       <View style={{flex:1,marginLeft:10}}>
-        <Text style={styles.kicker}>INTERACTION QA</Text>
+        <Text style={adminOpsStyles.opsKicker}>INTERACTION QA</Text>
         <Text style={adminOpsStyles.qualityTitle}>{snapshot.score}% button-flow coverage</Text>
-        <Text style={styles.helper}>{snapshot.implemented}/{snapshot.total} important interactions mapped · {snapshot.criticalTotal} critical actions protected.</Text>
+        <Text style={adminOpsStyles.opsHelper}>{snapshot.implemented}/{snapshot.total} important interactions mapped · {snapshot.criticalTotal} critical actions protected.</Text>
       </View>
     </View>
     <View style={adminOpsStyles.areaGrid}>{topAreas.map(area=><View key={area.area} style={adminOpsStyles.areaPill}>
@@ -1044,9 +1044,9 @@ function PolicyComplianceCard({snapshot}:{snapshot:PolicyComplianceSnapshot}){
     <View style={shared.row}>
       <PremiumIcon name={snapshot.ready?'shield-checkmark':'shield-outline'} tone={snapshot.ready?'gold':'rose'} size={52} iconSize={24}/>
       <View style={{flex:1,marginLeft:10}}>
-        <Text style={styles.kicker}>DATING POLICY COMPLIANCE</Text>
+        <Text style={adminOpsStyles.opsKicker}>DATING POLICY COMPLIANCE</Text>
         <Text style={adminOpsStyles.qualityTitle}>{snapshot.ready?'Policy-ready':'Policy blockers'} · {snapshot.score}%</Text>
-        <Text style={styles.helper}>{snapshot.readyCount}/{snapshot.total} store-policy controls ready for dating, chat, subscriptions, safety and real-world meetups.</Text>
+        <Text style={adminOpsStyles.opsHelper}>{snapshot.readyCount}/{snapshot.total} store-policy controls ready for dating, chat, subscriptions, safety and real-world meetups.</Text>
       </View>
     </View>
     <View style={adminOpsStyles.qualityTrack}><View style={[adminOpsStyles.qualityFill,{width:`${snapshot.score}%`}]}/></View>
@@ -1069,9 +1069,9 @@ function StoreReviewCard({snapshot}:{snapshot:StoreReviewSnapshot}){
     <View style={shared.row}>
       <PremiumIcon name={snapshot.ready?'storefront':'clipboard'} tone={snapshot.ready?'gold':'rose'} size={52} iconSize={24}/>
       <View style={{flex:1,marginLeft:10}}>
-        <Text style={styles.kicker}>STORE REVIEW PACK</Text>
+        <Text style={adminOpsStyles.opsKicker}>STORE REVIEW PACK</Text>
         <Text style={adminOpsStyles.qualityTitle}>{snapshot.ready?'Reviewer-ready':'Reviewer blockers'} · {snapshot.score}%</Text>
-        <Text style={styles.helper}>{snapshot.readyCount}/{snapshot.total} review checks complete. This is the handoff reviewers need to enter and test the app.</Text>
+        <Text style={adminOpsStyles.opsHelper}>{snapshot.readyCount}/{snapshot.total} review checks complete. This is the handoff reviewers need to enter and test the app.</Text>
       </View>
     </View>
     <View style={adminOpsStyles.qualityTrack}><View style={[adminOpsStyles.qualityFill,{width:`${snapshot.score}%`}]}/></View>
@@ -1098,9 +1098,9 @@ function ReleaseReadinessCard({snapshot}:{snapshot:ReleaseReadinessSnapshot}){
     <View style={shared.row}>
       <PremiumIcon name={snapshot.storeReady?'rocket':'cloud-upload-outline'} tone={snapshot.storeReady?'gold':'rose'} size={52} iconSize={24}/>
       <View style={{flex:1,marginLeft:10}}>
-        <Text style={styles.kicker}>STORE RELEASE</Text>
+        <Text style={adminOpsStyles.opsKicker}>STORE RELEASE</Text>
         <Text style={adminOpsStyles.qualityTitle}>{snapshot.storeReady?'Store ready':'Final connections pending'}</Text>
-        <Text style={styles.helper}>Preview {snapshot.previewScore}% · Store-critical {snapshot.storeScore}% · {snapshot.storeBlockers.length} store blocker(s).</Text>
+        <Text style={adminOpsStyles.opsHelper}>Preview {snapshot.previewScore}% · Store-critical {snapshot.storeScore}% · {snapshot.storeBlockers.length} store blocker(s).</Text>
       </View>
     </View>
     <View style={adminOpsStyles.releaseMeterRow}>
@@ -1148,7 +1148,7 @@ function ModerationCaseCard({item,onFreeze,onEscalate,onResolve,onEvidence}:{ite
       </View>
       <View style={[adminOpsStyles.riskPill,riskStyle]}><Text style={adminOpsStyles.riskText}>{item.risk}</Text></View>
     </View>
-    <Text style={styles.helper}>{item.reason}</Text>
+    <Text style={adminOpsStyles.opsHelper}>{item.reason}</Text>
     <View style={adminOpsStyles.evidenceWrap}>{item.evidence.map(evidence=><View key={evidence} style={adminOpsStyles.evidencePill}><Text style={adminOpsStyles.evidenceText}>{evidence}</Text></View>)}</View>
     <View style={ventureStyles.nextStep}><MiniPremiumIcon name="construct" tone="rose" size={30} iconSize={14}/><Text style={ventureStyles.nextText}>{item.action}</Text></View>
     <View style={adminOpsStyles.caseFooter}>
