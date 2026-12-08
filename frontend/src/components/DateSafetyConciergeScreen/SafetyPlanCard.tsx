@@ -20,7 +20,7 @@ export function SafetyPlanCard({
 }) {
   return (
     <View className="p-4 rounded-[21px] bg-white border border-[#E9D9D0] gap-3">
-      <Text className="font-poppins-bold text-[9px] tracking-[1.15px] text-[#D45B7A]">YOUR PRIVATE PLAN</Text>
+      <Text className="font-poppins-bold text-[9px] tracking-[1.15px] text-[#B0244F]">YOUR PRIVATE PLAN</Text>
 
       <View className="flex-row items-center gap-2.5">
         <View className="flex-1">
@@ -39,7 +39,7 @@ export function SafetyPlanCard({
         </Pressable>
       </View>
 
-      <Text className="font-poppins-bold text-[9px] tracking-[1.05px] text-[#B98A2F]">CHECK-IN TIME</Text>
+      <Text className="font-poppins-bold text-[9px] tracking-[1.05px] text-[#7A5A12]">CHECK-IN TIME</Text>
       <View className="flex-row gap-1.5">
         {TIME_OPTIONS.map((time) => {
           const active = arrival === time;
@@ -57,7 +57,7 @@ export function SafetyPlanCard({
         })}
       </View>
 
-      <Text className="font-poppins-bold text-[9px] tracking-[1.05px] text-[#B98A2F]">TRUSTED CONTACT (OPTIONAL)</Text>
+      <Text className="font-poppins-bold text-[9px] tracking-[1.05px] text-[#7A5A12]">TRUSTED CONTACT (OPTIONAL)</Text>
       <TextInput
         value={contact}
         onChangeText={onChangeContact}

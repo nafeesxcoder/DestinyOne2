@@ -8,7 +8,7 @@ export function ReadinessHero({ score, completed, total }: { score: number; comp
       <View className="flex-row gap-4 items-center">
         <View className="w-[82px] h-[82px] rounded-[41px] bg-[#FFF8E9] border-2 border-gold items-center justify-center">
           <Text className="font-poppins-bold text-[27px] leading-[31px] text-plum">{score}</Text>
-          <Text className="font-poppins-bold text-[8.5px] tracking-[1px] text-[#B98A2F]">READY</Text>
+          <Text className="font-poppins-bold text-[8.5px] tracking-[1px] text-[#7A5A12]">READY</Text>
         </View>
         <View className="flex-1">
           <Text className="font-poppins-bold text-[9px] tracking-[1.1px] text-[#F4D170]">FOR YOUR EYES ONLY</Text>

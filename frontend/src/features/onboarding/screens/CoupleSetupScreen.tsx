@@ -1262,7 +1262,7 @@ const local = StyleSheet.create({
     backgroundColor: colors.surface,
   },
   sectionLabel: {
-    color: colors.gold,
+    color: "#7A5A12",
     fontFamily: "Poppins_600SemiBold",
     fontSize: 12,
     letterSpacing: 1.2,

@@ -37,7 +37,7 @@ export function ModeOptionCard({ option, selected, onPress }: { option: ModeOpti
           {selected ? (
             <>
               <Ionicons name="checkmark" size={12} color={colors.gold} />
-              <Text className="font-poppins-bold text-[8.5px] tracking-[.55px] text-[#B98A2F]">SELECTED</Text>
+              <Text className="font-poppins-bold text-[8.5px] tracking-[.55px] text-[#7A5A12]">SELECTED</Text>
             </>
           ) : (
             <Ionicons name="ellipse-outline" size={20} color={colors.muted} />
