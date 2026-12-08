@@ -343,7 +343,7 @@ export function WelcomeScreen({
             <View className="flex-row items-center mb-2">
               <Text
                 className="font-poppins-bold text-[13px] tracking-[2.5px]"
-                style={{ color: "#B98A2F" }}
+                style={{ color: "#7A5A12" }}
               >
                 SERIOUS STARTS HERE
               </Text>
