@@ -95,9 +95,9 @@ export function Pricing({
   const [sparksOpen, setSparksOpen] = useState(false);
   const [checkout, setCheckout] = useState<CheckoutPlan | null>(null);
   const planAccent: Record<string, string> = {
-    Base: "#D45B7A",
+    Base: "#B0244F",
     Plus: colors.gold,
-    Elite: "#D45B7A",
+    Elite: "#B0244F",
   };
   const restorePurchases = async () => {
     setRestoring(true);
@@ -270,7 +270,7 @@ export function Pricing({
               <Text style={[styles.cardTitle, { color: "#2B1A1E" }]}>
                 Invite a verified friend. Get Base free for 7 days.
               </Text>
-              <Text style={[styles.helper, { color: "#76686C" }]}>
+              <Text style={[styles.helper, { color: "#5F5155" }]}>
                 Tap to share your private link. The pass begins after profile
                 verification and referral checks.
               </Text>
@@ -316,7 +316,7 @@ export function Pricing({
                     <Text style={[styles.kicker, { color: colors.gold }]}>
                       DESTINYONE {plan.name.toUpperCase()}
                     </Text>
-                    <Text style={[pricingStyles.planFor, { color: "#76686C" }]}>
+                    <Text style={[pricingStyles.planFor, { color: "#5F5155" }]}>
                       {plan.forLabel}
                     </Text>
                   </View>
@@ -335,7 +335,7 @@ export function Pricing({
                   <Text style={[styles.price, { color: colors.wine }]}>
                     {price}
                   </Text>
-                  <Text style={[styles.per, { color: "#76686C" }]}>
+                  <Text style={[styles.per, { color: "#5F5155" }]}>
                     {period}
                   </Text>
                   {billing === "annual" && (
@@ -508,7 +508,7 @@ export function Pricing({
               <Text style={[styles.cardTitle, { color: "#2B1A1E" }]}>
                 Golden Spark packs
               </Text>
-              <Text style={[styles.helper, { color: "#76686C" }]}>
+              <Text style={[styles.helper, { color: "#5F5155" }]}>
                 Optional extras after your daily free Spark
               </Text>
             </View>
@@ -581,7 +581,7 @@ export function Pricing({
                         {pack.sparks}
                       </Text>
                       <Text
-                        style={[pricingStyles.sparkLabel, { color: "#76686C" }]}
+                        style={[pricingStyles.sparkLabel, { color: "#5F5155" }]}
                       >
                         Sparks
                       </Text>
@@ -622,7 +622,7 @@ export function Pricing({
               <Text style={[styles.cardTitle, { color: "#2B1A1E" }]}>
                 Restore purchases
               </Text>
-              <Text style={[styles.helper, { color: "#76686C" }]}>
+              <Text style={[styles.helper, { color: "#5F5155" }]}>
                 {restoreStatus}
               </Text>
             </View>
@@ -657,7 +657,7 @@ export function Pricing({
                 <Text style={[styles.cardTitle, { color: "#2B1A1E" }]}>
                   Membership & billing help
                 </Text>
-                <Text style={[styles.helper, { color: "#76686C" }]}>
+                <Text style={[styles.helper, { color: "#5F5155" }]}>
                   Manage renewal in your app-store account. Refunds, duplicate
                   charges and chargebacks open a traceable support case.
                 </Text>
@@ -727,14 +727,14 @@ export function Pricing({
               <Text style={[styles.cardTitle, { color: "#2B1A1E" }]}>
                 Clear payments, no surprises
               </Text>
-              <Text style={[styles.helper, { color: "#76686C" }]}>
+              <Text style={[styles.helper, { color: "#5F5155" }]}>
                 Subscriptions, coins and Spark packs use official in-app
                 billing. Apple Pay is reserved for optional real-world date
                 venue holds.
               </Text>
             </View>
           </View>
-          <Text style={[styles.legal, { paddingBottom: 10, color: "#76686C" }]}>
+          <Text style={[styles.legal, { paddingBottom: 10, color: "#5F5155" }]}>
             Cancel anytime. Your subscription renews through your app store
             account.
           </Text>

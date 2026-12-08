@@ -19,7 +19,7 @@ export function RewardCard() {
       <View className="flex-row flex-wrap gap-1.5">
         {PERKS.map((item) => (
           <View key={item} className="px-2 py-1.5 rounded-[7px] bg-[#FBF7F2] border border-[#E9D9D0]">
-            <Text className="font-poppins-bold text-[8px] text-[#76686C]">{item}</Text>
+            <Text className="font-poppins-bold text-[8px] text-[#5F5155]">{item}</Text>
           </View>
         ))}
       </View>

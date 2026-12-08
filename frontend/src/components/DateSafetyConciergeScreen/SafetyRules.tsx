@@ -17,7 +17,7 @@ export function SafetyRules() {
       {RULES.map((rule) => (
         <View key={rule} className="flex-row gap-2 items-start">
           <Ionicons name="checkmark-circle" size={16} color={colors.gold} />
-          <Text className="flex-1 font-poppins-regular text-[10px] leading-[14px] text-[#76686C]">{rule}</Text>
+          <Text className="flex-1 font-poppins-regular text-[10px] leading-[14px] text-[#5F5155]">{rule}</Text>
         </View>
       ))}
     </View>

@@ -15,7 +15,7 @@ export const colors = {
   espresso: '#2B1A1E',
   // Legacy components use `ivory` as their foreground text token.
   ivory: '#2B1A1E',
-  muted: '#76686C',
+  muted: '#5F5155',
   line: '#E9D9D0',
   danger: '#D45B7A',
   // Explicit semantic tokens prevent light-card and velvet-panel text from sharing a color.

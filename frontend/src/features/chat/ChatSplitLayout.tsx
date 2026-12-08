@@ -61,5 +61,5 @@ const splitStyles = StyleSheet.create({
     backgroundColor: "#FBF7F2",
   },
   emptyTitle: { fontSize: 22, fontWeight: "800", color: "#2B1A1E" },
-  emptyBody: { fontSize: 15, color: "#76686C", textAlign: "center", maxWidth: 360 },
+  emptyBody: { fontSize: 15, color: "#5F5155", textAlign: "center", maxWidth: 360 },
 });

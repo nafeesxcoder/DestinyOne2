@@ -25,7 +25,7 @@ export function SafetyPlanCard({
       <View className="flex-row items-center gap-2.5">
         <View className="flex-1">
           <Text className="font-poppins-bold text-[13px] text-plum">Arrival check-in</Text>
-          <Text className="font-poppins-regular text-[10px] leading-[14px] text-[#76686C] mt-0.5">
+          <Text className="font-poppins-regular text-[10px] leading-[14px] text-[#5F5155] mt-0.5">
             We will remind you to confirm that you got home safely.
           </Text>
         </View>
@@ -51,7 +51,7 @@ export function SafetyPlanCard({
                 active ? 'bg-[#FFF8E9] border-[#F4D170]' : 'border-[#E9D9D0]'
               }`}
             >
-              <Text className={`font-poppins-semibold text-[9.5px] ${active ? 'text-plum' : 'text-[#76686C]'}`}>{time}</Text>
+              <Text className={`font-poppins-semibold text-[9.5px] ${active ? 'text-plum' : 'text-[#5F5155]'}`}>{time}</Text>
             </Pressable>
           );
         })}
@@ -65,7 +65,7 @@ export function SafetyPlanCard({
         placeholderTextColor="#76686C"
         className="h-11 rounded-[13px] px-3 border border-[#E9D9D0] font-poppins-regular text-[11px] text-plum"
       />
-      <Text className="font-poppins-regular text-[9px] leading-[13px] text-[#76686C]">
+      <Text className="font-poppins-regular text-[9px] leading-[13px] text-[#5F5155]">
         This stays private. A real alert is sent only after you choose to enable it in production.
       </Text>
     </View>

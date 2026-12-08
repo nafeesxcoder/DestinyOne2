@@ -25,7 +25,7 @@ export function ReadinessSignalList({ signals }: { signals: ReadinessSignal[] })
           <MiniPremiumIcon name={signal.done ? 'checkmark' : 'ellipse-outline'} tone={signal.done ? 'gold' : 'dark'} size={34} iconSize={15} />
           <View className="flex-1">
             <Text className="font-poppins-bold text-[12.5px] text-plum">{signal.label}</Text>
-            <Text className="font-poppins-regular text-[10.5px] leading-[15px] text-[#76686C] mt-0.5">{signal.body}</Text>
+            <Text className="font-poppins-regular text-[10.5px] leading-[15px] text-[#5F5155] mt-0.5">{signal.body}</Text>
           </View>
           <Ionicons name={signal.icon} size={18} color={signal.done ? colors.gold : '#76686C'} />
         </View>

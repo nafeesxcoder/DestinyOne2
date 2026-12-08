@@ -187,7 +187,7 @@ export function SplashScreen() {
           >
             Slow down. Choose better. Meet with intention.
           </Animated.Text>
-          <Text className="font-poppins-regular text-[13.5px] text-[#76686C] mt-[7px] text-center">
+          <Text className="font-poppins-regular text-[13.5px] text-[#5F5155] mt-[7px] text-center">
             Thoughtful dating, made personal.
           </Text>
 
@@ -367,7 +367,7 @@ export function WelcomeScreen({
             </Text>
             <Text
               className="font-poppins-regular text-[15px] leading-[22px] mt-2"
-              style={{ color: "#76686C" }}
+              style={{ color: "#5F5155" }}
             >
               Intentional South Asian dating across the USA and Canada.
             </Text>
@@ -489,7 +489,7 @@ function TrustPoint({
           >
             {label}
           </Text>
-          <Text className="font-poppins-regular text-[7.5px] leading-[11px] text-[#76686C] mt-[2px]">
+          <Text className="font-poppins-regular text-[7.5px] leading-[11px] text-[#5F5155] mt-[2px]">
             {description}
           </Text>
         </View>

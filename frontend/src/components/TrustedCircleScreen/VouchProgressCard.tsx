@@ -10,7 +10,7 @@ export function VouchProgressCard({ vouches }: { vouches: string[] }) {
       <View className="flex-row items-center">
         <Text className="font-poppins-bold text-[16px] text-ivory">Your circle</Text>
         <View className="flex-1" />
-        <Text className="font-poppins-bold text-[11px] text-pinkSoft">{vouches.length}/3 vouched</Text>
+        <Text className="font-poppins-bold text-[11px] text-[#B0244F]">{vouches.length}/3 vouched</Text>
       </View>
       <View className="h-[5px] flex-row gap-[5px]">
         {[0, 1, 2].map((index) => (

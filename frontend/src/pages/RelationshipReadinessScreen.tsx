@@ -84,7 +84,7 @@ export function RelationshipReadinessScreen({
           <MiniPremiumIcon name="sparkles-outline" tone="ruby" size={42} iconSize={19} />
           <View className="flex-1">
             <Text className="font-poppins-bold text-[14px] text-plum">Want a little clarity?</Text>
-            <Text className="font-poppins-regular text-[10.5px] leading-[15px] text-[#76686C] mt-0.5">
+            <Text className="font-poppins-regular text-[10.5px] leading-[15px] text-[#5F5155] mt-0.5">
               Use the Relationship Coach for a thoughtful profile review, a first-message draft, or a private post-date reflection.
             </Text>
           </View>

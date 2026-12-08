@@ -89,7 +89,7 @@ export function ReferralWelcomeOffer({
               <Text className="font-poppins-semibold text-[11px] text-muted">Maybe later</Text>
             </Pressable>
 
-            <Text className="font-poppins-regular text-[10.5px] leading-4 text-center text-[#76686C]">
+            <Text className="font-poppins-regular text-[10.5px] leading-4 text-center text-[#5F5155]">
               One reward per verified friend. Self-referrals and duplicate accounts are not eligible. Safety and privacy tools remain
               free for everyone.
             </Text>

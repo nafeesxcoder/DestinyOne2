@@ -50,7 +50,7 @@ export function ModeOptionCard({ option, selected, onPress }: { option: ModeOpti
           size={15}
           color={selected ? colors.gold : colors.pinkSoft}
         />
-        <Text className="flex-1 font-poppins-semibold text-[12.5px] leading-[18px] text-[#76686C]">{option.detail}</Text>
+        <Text className="flex-1 font-poppins-semibold text-[12.5px] leading-[18px] text-[#5F5155]">{option.detail}</Text>
       </View>
     </Pressable>
   );
