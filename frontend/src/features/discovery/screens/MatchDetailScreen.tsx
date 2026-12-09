@@ -117,7 +117,7 @@ export function MatchDetailScreen({
             <View style={styles.heroText}>
               <Chip label={match.match} gold />
               <View style={shared.row}>
-                <Text style={styles.detailName}>
+                <Text style={[styles.detailName, { color: "#2B1A1E" }]}>
                   {match.name}, {match.age}
                 </Text>
                 <MiniPremiumIcon
@@ -127,7 +127,7 @@ export function MatchDetailScreen({
                   iconSize={16}
                 />
               </View>
-              <Text style={styles.matchMeta}>
+              <Text style={[styles.matchMeta, { color: "#3B2A2E" }]}>
                 {match.profession} · {match.city}
               </Text>
               <Chip label={match.intent} />
