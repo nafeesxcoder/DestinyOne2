@@ -316,7 +316,7 @@ export function Pricing({
                     <Text style={[styles.kicker, { color: colors.gold }]}>
                       DESTINYONE {plan.name.toUpperCase()}
                     </Text>
-                    <Text style={[pricingStyles.planFor, { color: "#5F5155" }]}>
+                    <Text style={[pricingStyles.planFor, { color: "#CDB5BB" }]}>
                       {plan.forLabel}
                     </Text>
                   </View>
@@ -332,10 +332,10 @@ export function Pricing({
                   </View>
                 </View>
                 <View style={pricingStyles.priceRow}>
-                  <Text style={[styles.price, { color: colors.wine }]}>
+                  <Text style={[styles.price, { color: "#FFFDFC" }]}>
                     {price}
                   </Text>
-                  <Text style={[styles.per, { color: "#5F5155" }]}>
+                  <Text style={[styles.per, { color: "#CDB5BB" }]}>
                     {period}
                   </Text>
                   {billing === "annual" && (

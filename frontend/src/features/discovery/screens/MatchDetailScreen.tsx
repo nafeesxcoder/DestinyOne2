@@ -302,7 +302,7 @@ function AlignmentBridge({
         </View>
       </View>
       {bridge.hasPrivateFields && (
-        <Text style={passportStyles.privacy}>
+        <Text style={[passportStyles.privacy, { color: "#CDB5BB" }]}>
           Unshared answers stay private. Complete your Intent Passport to
           compare them.
         </Text>
@@ -388,7 +388,7 @@ function TrustBadges({ match }: { match: Match }) {
           </View>
         ))}
       </View>
-      <Text style={styles.helper}>
+      <Text style={[styles.helper, { color: "#CDB5BB" }]}>
         Verification reduces fake profiles, but members should still meet
         publicly and use their own judgment.
       </Text>

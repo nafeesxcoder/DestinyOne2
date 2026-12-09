@@ -740,8 +740,8 @@ export function VerificationScreen({
         <LinearGradient
           colors={
             verified
-              ? ["rgba(212,175,55,.14)", "rgba(55,10,19,.96)"]
-              : ["rgba(229,9,47,.12)", "rgba(31,7,13,.96)"]
+              ? ["rgba(72,44,8,.96)", "rgba(55,10,19,.96)"]
+              : ["rgba(92,6,20,.96)", "rgba(31,7,13,.96)"]
           }
           style={verificationStyles.card}
         >
@@ -819,6 +819,7 @@ export function VerificationScreen({
             <Button
               variant="ghost"
               label="Take one now"
+              onDark
               onPress={() => void captureSelfie()}
               icon="camera-outline"
             />

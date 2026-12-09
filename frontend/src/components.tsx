@@ -34,8 +34,10 @@ export function Button({
   variant = "primary",
   icon,
   disabled,
+  onDark,
 }: {
   label: string;
+  onDark?: boolean;
   onPress?: () => void;
   variant?: "primary" | "secondary" | "ghost" | "gold";
   icon?: keyof typeof Ionicons.glyphMap;
@@ -65,7 +67,7 @@ export function Button({
           styles.buttonText,
           variant === "primary" && { color: disabled ? "#3B2A2E" : "#FFFDFC" },
           variant === "gold" && { color: "#2B1A1E" },
-          variant === "ghost" && { color: colors.muted },
+          variant === "ghost" && { color: onDark ? "#F4B6C6" : colors.muted },
         ]}
       >
         {label}
