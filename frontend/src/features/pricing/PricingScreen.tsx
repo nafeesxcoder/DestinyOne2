@@ -901,10 +901,10 @@ function MembershipCheckoutSheet({
             <LinearGradient
               colors={
                 plan.executive
-                  ? ["#2B1A1E", "#FFFDFC"]
+                  ? ["#2B1A1E", "#5C0A1C"]
                   : plan.kind === "spark_pack"
-                    ? ["#2B1A1E", "#FFFDFC"]
-                    : ["#390006", "#FFFDFC"]
+                    ? ["#2B1A1E", "#5C0A1C"]
+                    : ["#390006", "#7C0015"]
               }
               style={pricingStyles.checkoutHero}
             >
@@ -921,9 +921,9 @@ function MembershipCheckoutSheet({
                 iconSize={26}
               />
               <View style={{ flex: 1 }}>
-                <Text style={styles.kicker}>{plan.tag.toUpperCase()}</Text>
-                <Text style={pricingStyles.checkoutTitle}>{plan.name}</Text>
-                <Text style={styles.helper}>
+                <Text style={[styles.kicker, { color: "#F4B6C6" }]}>{plan.tag.toUpperCase()}</Text>
+                <Text style={[pricingStyles.checkoutTitle, { color: "#FFFDFC" }]}>{plan.name}</Text>
+                <Text style={[styles.helper, { color: "#E9D9D0" }]}>
                   {plan.price}
                   {plan.period} · billed through your app store
                 </Text>
@@ -938,14 +938,14 @@ function MembershipCheckoutSheet({
                       index <= activeStep && pricingStyles.checkoutStepDotOn,
                     ]}
                   >
-                    <Text style={pricingStyles.checkoutStepNumber}>
+                    <Text style={[pricingStyles.checkoutStepNumber, index <= activeStep && { color: "#F4D170" }]}>
                       {index + 1}
                     </Text>
                   </View>
                   <Text
                     style={[
                       pricingStyles.checkoutStepText,
-                      index <= activeStep && pricingStyles.checkoutStepTextOn,
+                      index <= activeStep && { color: "#7A5A12" },
                     ]}
                   >
                     {step}
@@ -965,7 +965,7 @@ function MembershipCheckoutSheet({
                   <Text
                     style={[
                       shared.body,
-                      { color: colors.textInverse, marginLeft: 9, flex: 1 },
+                      { color: colors.ivory, marginLeft: 9, flex: 1 },
                     ]}
                   >
                     {feature}
