@@ -2861,7 +2861,7 @@ export const readinessStyles=StyleSheet.create({
   heroTop:{flexDirection:'row',gap:16,alignItems:'center'},
   score:{width:82,height:82,borderRadius:41,backgroundColor:'#FFF8E9',borderWidth:2,borderColor:colors.gold,alignItems:'center',justifyContent:'center'},
   scoreValue:{fontFamily:'Poppins_700Bold',fontSize:27,color:colors.plum,lineHeight:31},
-  scoreLabel:{fontFamily:'Poppins_700Bold',fontSize:8.5,letterSpacing:1,color:'#B98A2F'},
+  scoreLabel:{fontFamily:'Poppins_700Bold',fontSize:8.5,letterSpacing:1,color:'#7A5A12'},
   heroEyebrow:{fontFamily:'Poppins_700Bold',fontSize:9,letterSpacing:1.1,color:'#F4D170'},
   heroTitle:{fontFamily:'Poppins_700Bold',fontSize:21,color:'#FFFDFC',marginTop:2},
   heroBody:{fontFamily:'Poppins_400Regular',fontSize:11.5,lineHeight:17,color:'#F4DDE1',marginTop:4},
