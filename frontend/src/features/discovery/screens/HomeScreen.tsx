@@ -17,10 +17,6 @@ import {
   BottomNav,
   handleBottomNavScroll,
 } from "../../../components/navigation/BottomNav";
-import {
-  MiniPremiumIcon,
-  PremiumIcon,
-} from "../../../components/premium/PremiumIcon"; // We'll still keep if needed, but replace uses
 import type { Match } from "../../../data";
 import { matchReasons } from "../../../domain/matching";
 import type { ProfileGrowthInput } from "../../../domain/growth";
@@ -175,132 +171,12 @@ export function HomeScreen({
   const poolMessage =
     matchingPoolStatus?.suggestions[0] ??
     "No verified profiles meet your preferences right now. We will refresh your introductions as the community grows.";
-  // firstName is now passed as a prop from the caller
-  const railItems = [
-    { label: "Home", screen: "home" as Screen, icon: "home" as const },
-    {
-      label: "Discover",
-      screen: "explore" as Screen,
-      icon: "compass" as const,
-    },
-    { label: "Matches", screen: "likes" as Screen, icon: "heart" as const },
-    {
-      label: "Chat",
-      screen: "chat" as Screen,
-      icon: "chatbubble-ellipses" as const,
-    },
-    { label: "Dates", screen: "events" as Screen, icon: "calendar" as const },
-    { label: "Gifts", screen: "gifts" as Screen, icon: "gift" as const },
-    {
-      label: "Passport",
-      screen: "alignment" as Screen,
-      icon: "finger-print" as const,
-    },
-    {
-      label: "Executive",
-      screen: "executive" as Screen,
-      icon: "briefcase" as const,
-    },
-    {
-      label: "Events",
-      screen: "events" as Screen,
-      icon: "star-outline" as const,
-    },
-    { label: "Premium", screen: "pricing" as Screen, icon: "diamond" as const },
-  ];
   const profilePreviewPhoto = swipeDeck.find(
     (match) => match.name === "Arjun",
   )?.photo;
   return (
     <PremiumBackground>
       <SafeAreaView style={homeCleanStyles.shell}>
-        {desktop && (
-          <View style={homeCleanStyles.desktopRail}>
-            <View style={homeCleanStyles.railBrand}>
-              <GlowIcon icon="heart-outline" size={48} />
-              <Text style={homeCleanStyles.railLogo}>
-                DESTINY<Text style={homeCleanStyles.brandOne}>ONE</Text>
-              </Text>
-              <Text style={homeCleanStyles.railTag}>
-                Meaningful connections.{"\n"}Extraordinary futures.
-              </Text>
-              <View style={homeCleanStyles.railGoldLine} />
-            </View>
-            <View style={homeCleanStyles.railNav}>
-              {railItems.map((item) => (
-                <Pressable
-                  key={item.label}
-                  accessibilityRole="button"
-                  onPress={() => navigate(item.screen)}
-                  style={[
-                    homeCleanStyles.railItem,
-                    item.screen === "home" && homeCleanStyles.railItemOn,
-                  ]}
-                >
-                  {item.screen === "home" && (
-                    <LinearGradient
-                      pointerEvents="none"
-                      colors={["#2B1A1E", "#7C0015", "#B30C3D"]}
-                      start={{ x: 0, y: 0 }}
-                      end={{ x: 1, y: 1 }}
-                      style={homeCleanStyles.railItemFill}
-                    />
-                  )}
-                  <GlowIcon icon={item.icon} size={31} />
-                  <Text
-                    style={[
-                      homeCleanStyles.railItemText,
-                      item.screen === "home" && homeCleanStyles.railItemTextOn,
-                    ]}
-                  >
-                    {item.label}
-                  </Text>
-                  {(item.label === "Matches" || item.label === "Chat") && (
-                    <View style={homeCleanStyles.railBadge}>
-                      <Text style={homeCleanStyles.railBadgeText}>
-                        {item.label === "Matches" ? 10 : 5}
-                      </Text>
-                    </View>
-                  )}
-                </Pressable>
-              ))}
-            </View>
-            <Pressable
-              onPress={() => navigate("pricing")}
-              style={homeCleanStyles.premiumRailCard}
-            >
-              <GlowIcon icon="diamond" size={54} glowColor="#B98A2F" />
-              <Text style={homeCleanStyles.premiumRailTitle}>
-                DESTINYONE PREMIUM
-              </Text>
-              <Text style={homeCleanStyles.premiumRailBody}>
-                Exclusive features and intentional connections.
-              </Text>
-              <View style={homeCleanStyles.upgradePill}>
-                <LinearGradient
-                  pointerEvents="none"
-                  colors={["#2B1A1E", "#7C0015", "#B30C3D"]}
-                  start={{ x: 0, y: 0 }}
-                  end={{ x: 1, y: 1 }}
-                  style={homeCleanStyles.upgradeFill}
-                />
-                <View
-                  pointerEvents="none"
-                  style={homeCleanStyles.upgradeShine}
-                />
-                <Text style={homeCleanStyles.upgradeText}>UPGRADE NOW</Text>
-                <Ionicons name="arrow-forward" size={14} color="#FFFDFC" />
-              </View>
-            </Pressable>
-            <View style={homeCleanStyles.railQuote}>
-              <Text style={homeCleanStyles.quoteMark}>“</Text>
-              <Text style={homeCleanStyles.quoteText}>
-                The right conversation today can change your tomorrow.
-              </Text>
-              <Text style={homeCleanStyles.quoteBy}>— DestinyOne ♥</Text>
-            </View>
-          </View>
-        )}
         <View style={homeCleanStyles.mainPanel}>
           <LinearGradient
             pointerEvents="none"

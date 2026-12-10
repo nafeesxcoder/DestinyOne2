@@ -8,6 +8,7 @@ import type { ExperienceMode } from '../../domain/coupleMode';
 import { primaryNavigation } from '../../domain/featureFocus';
 import type { Screen } from '../../app/navigation/types';
 import { bottomNavStyles } from '../../theme/appStyles';
+import { DESKTOP_NAV_MIN_WIDTH } from './DesktopRail';
 
 const motionListeners = new Set<(collapsed: boolean) => void>();
 let lastScrollY = 0;
@@ -77,6 +78,7 @@ export function BottomNav({ active, navigate, mode = 'seeking', onOpenTool: _onO
   const dockRadius = collapseProgress.interpolate({ inputRange: [0, 1], outputRange: [28, 32] });
   const dockPaddingTop = collapseProgress.interpolate({ inputRange: [0, 1], outputRange: [7, 4] });
   const dockPaddingBottom = collapseProgress.interpolate({ inputRange: [0, 1], outputRange: [6, 4] });
+  if (width >= DESKTOP_NAV_MIN_WIDTH) return null;
   return <View pointerEvents="box-none" onLayout={event => setHostWidth(event.nativeEvent.layout.width)} style={bottomNavStyles.navHost}>
     <Animated.View accessibilityRole="tablist" accessibilityLabel="Primary navigation" style={[bottomNavStyles.nav, { width: dockWidth, height: dockHeight, borderRadius: dockRadius, paddingTop: dockPaddingTop, paddingBottom: dockPaddingBottom }]}>
       <View style={bottomNavStyles.navScroller}>{items.map(item => {

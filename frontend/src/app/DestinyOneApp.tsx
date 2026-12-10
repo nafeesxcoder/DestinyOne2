@@ -219,6 +219,7 @@ import {
 } from "../features/onboarding/screens/PreferenceScreens";
 import { ProfileSetupScreen } from "../features/onboarding/screens/ProfileSetupScreen";
 import { BottomNav } from "../components/navigation/BottomNav";
+import { DesktopShell, DESKTOP_NAV_MIN_WIDTH, DESKTOP_RAIL_WIDTH } from "../components/navigation/DesktopRail";
 import { CoupleSetupScreen } from "../features/onboarding/screens/CoupleSetupScreen";
 import { RelationshipReadinessScreen } from "../features/relationship/screens/RelationshipReadinessScreen";
 import { RelationshipBlueprintScreen } from "../features/relationship/screens/RelationshipBlueprintScreen";
@@ -628,7 +629,8 @@ function DestinyOneApp() {
   const [satisfy] = useSatisfy({ Satisfy_400Regular });
   // Desktop/tablet: chat list and the open chat side by side.
   const { width: windowWidth } = useWindowDimensions();
-  const wideChatLayout = windowWidth >= CHAT_SPLIT_MIN_WIDTH;
+  const wideChatLayout =
+    windowWidth - (windowWidth >= DESKTOP_NAV_MIN_WIDTH ? DESKTOP_RAIL_WIDTH : 0) >= CHAT_SPLIT_MIN_WIDTH;
   const [screen, setScreen] = useState<Screen>(
     () => showcasePreviewScreen ?? "splash",
   );
@@ -3728,6 +3730,7 @@ function DestinyOneApp() {
 
   return (
     <SafeAreaProvider>
+      <DesktopShell screen={screen} navigate={navigateTo} mode={coupleMode.experienceMode}>
       <StatusBar style="dark" />
       {/* 🚀 Static background.png removed, entire app wrapped in Premium Gradient */}
       <PremiumBackground>
@@ -4874,6 +4877,7 @@ function DestinyOneApp() {
         <CallHost accessToken={accessToken} />
       </Suspense>
       </PremiumBackground>
+      </DesktopShell>
     </SafeAreaProvider>
   );
 }
