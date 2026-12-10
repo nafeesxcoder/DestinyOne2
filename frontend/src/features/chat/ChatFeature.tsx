@@ -3022,7 +3022,7 @@ export function ChatScreen({
                   <Text style={styles.bubbleText}>
                     Okay, excellent choice. Mountains or coast? 😊
                   </Text>
-                  <Text style={styles.time}>7:42 PM</Text>
+                  <Text style={[styles.time, { color: "#5F5155" }]}>7:42 PM</Text>
                 </View>
               </>
             )}

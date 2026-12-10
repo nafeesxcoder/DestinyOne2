@@ -154,7 +154,7 @@ export function MatchDetailScreen({
                 <View style={aiStyles.reasonRow}>
                   {reasons.map((reason) => (
                     <View key={reason} style={aiStyles.reasonPill}>
-                      <Text style={aiStyles.reasonText}>{reason}</Text>
+                      <Text style={[aiStyles.reasonText, { color: "#7A5A12" }]}>{reason}</Text>
                     </View>
                   ))}
                 </View>
@@ -213,7 +213,7 @@ export function MatchDetailScreen({
                 onPress={onPrivateBlock}
                 style={styles.privateBlockAction}
               >
-                <Text style={styles.privateBlockText}>Block</Text>
+                <Text style={[styles.privateBlockText, { color: "#B0244F" }]}>Block</Text>
               </Pressable>
             </View>
             <Text style={styles.sectionLabel}>THEIR VIBE</Text>

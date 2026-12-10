@@ -19,7 +19,7 @@ import { getChatSocket } from "../../api/chatSocket";
 const backgroundImage = require("../../../assets/background.png");
 
 const ink = "#2B1A1E";
-const muted = "#76686C";
+const muted = "#5F5155";
 const ruby = "#7C0015";
 const unreadRed = "#E5092F";
 
