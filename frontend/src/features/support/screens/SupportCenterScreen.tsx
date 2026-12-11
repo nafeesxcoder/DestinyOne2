@@ -82,7 +82,7 @@ export function SupportCenterScreen({onBack,onSubmit}:{onBack:()=>void;onSubmit:
       <SupportQuickCard icon="mail-outline" title="Email team" body="Open a pre-filled support email." onPress={emailSupport}/>
       <SupportQuickCard icon="bug-outline" title="Send diagnostics" body="Preview app/device details for support." onPress={()=>setSupportInfo({title:'Diagnostics ready',body:'Production can attach safe app context without exposing private conversations.',icon:'bug-outline',tone:'rose',bullets:[`Device surface: ${Platform.OS}`,'App area: Support Center','Backend mode and app version only','No passwords, OTPs, photos or message content']})}/>
     </View>
-    <View style={{gap:10}}><Text style={styles.sectionLabel}>FAQ</Text>{faqs.map(([title,body])=><View key={title} style={supportStyles.faqCard}><Text style={styles.cardTitle}>{title}</Text><Text style={styles.helper}>{body}</Text></View>)}</View>
+    <View style={{gap:10}}><Text style={[styles.sectionLabel,{color:'#7C0015'}]}>FAQ</Text>{faqs.map(([title,body])=><View key={title} style={supportStyles.faqCard}><Text style={styles.cardTitle}>{title}</Text><Text style={styles.helper}>{body}</Text></View>)}</View>
   </ScrollView><SupportInfoSheet info={supportInfo} onClose={()=>setSupportInfo(null)} onEmail={emailSupport}/></SafeAreaView></LinearGradient>
 }
 

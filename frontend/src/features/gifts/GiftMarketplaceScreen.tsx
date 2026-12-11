@@ -725,7 +725,7 @@ export function GiftMarketplace({
           showsVerticalScrollIndicator={false}
         >
           <LinearGradient
-            colors={["#390006", "#7C0015", "#D45B7A"]}
+            colors={["#390006", "#7C0015", "#B30C3D"]}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={[
@@ -1353,7 +1353,7 @@ export function GiftMarketplace({
                         Build one beautiful surprise
                       </Text>
                     </View>
-                    <Text style={giftMarketplaceStyles.sectionCount}>
+                    <Text numberOfLines={1} style={giftMarketplaceStyles.sectionCount}>
                       {visibleGifts.length} gifts
                     </Text>
                   </View>

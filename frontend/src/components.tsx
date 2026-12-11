@@ -52,7 +52,7 @@ export function Button({
               ? ["#FFF8E9", colors.gold, "#2B1A1E"]
               : disabled
                 ? ["#B9A3A8", "#A9939A", "#8E7C82"]
-                : ["#D45B7A", colors.pink, "#7C0015"]
+                : ["#C23A63", colors.pink, "#7C0015"]
           }
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
@@ -88,7 +88,7 @@ export function Button({
     >
       {variant === "primary" ? (
         <LinearGradient
-          colors={disabled ? ["#CDB5BB", "#B9A3A8", "#A9939A"] : ["#D45B7A", colors.pink, "#7C0015"]}
+          colors={disabled ? ["#CDB5BB", "#B9A3A8", "#A9939A"] : ["#C23A63", colors.pink, "#7C0015"]}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={[styles.button, styles.primary]}

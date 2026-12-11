@@ -2836,7 +2836,7 @@ export const cityDensityStyles=StyleSheet.create({
   memberDensityChoiceOn:{backgroundColor:'rgba(212,175,55,.08)',borderColor:'rgba(212,175,55,.42)'},
   memberDensityChoiceDisabled:{opacity:.7},
   memberDensityChoiceTitle:{fontFamily:'Poppins_700Bold',fontSize:9.5,color:'#FFFDFC'},
-  memberDensityChoiceBody:{fontFamily:'Poppins_400Regular',fontSize:8.3,lineHeight:12,color:'#CDB5BB',marginTop:1},
+  memberDensityChoiceBody:{fontFamily:'Poppins_400Regular',fontSize:9,lineHeight:12.5,color:'#F2E6E0',marginTop:1},
   memberDensityStatus:{padding:10,borderRadius:13,backgroundColor:'#2B1A1E',flexDirection:'row',alignItems:'flex-start',gap:7},
   memberDensityStatusText:{flex:1,fontFamily:'Poppins_600SemiBold',fontSize:8.5,lineHeight:12.5,color:'#E9D9D0'},
   privacyRow:{flexDirection:'row',alignItems:'flex-start',gap:8,paddingTop:9,borderTopWidth:1,borderTopColor:'rgba(255,255,255,.08)'},
